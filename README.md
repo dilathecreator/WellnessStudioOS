@@ -28,7 +28,7 @@ dotnet test
 Kiosktan çıkış PIN'i: **1234** (Ayarlar > Stüdyo'dan değiştirilebilir).
 
 ## Proje yapısı
-Ders projesi FilmBul ile aynı düz yapı: tüm ekranlar ve sınıflar `WellnessStudio/` klasöründe,
+Tüm ekranlar ve sınıflar `WellnessStudio/` klasöründe,
 testler `WellnessStudio.Tests/` içinde. Proje notları ve dışarıdan eklenen paketler: `WellnessStudio/notlar.txt`. Veriler `LocalApplicationData/WellnessStudioOS/studio.json` dosyasında tutulur.
 
 Yazı tipleri: Cormorant Garamond ve Jost (SIL Open Font License).
