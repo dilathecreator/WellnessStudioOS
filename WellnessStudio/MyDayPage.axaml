@@ -1,0 +1,97 @@
+<!--
+  BUGÜNÜM (terapist). Üstte günün özeti, altında bugünkü seansları kart kart.
+  Her kartta danışanın uyarıları büyük kutularda görünür; "Seansı tamamla" tamamlama penceresini açar.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:WellnessStudio"
+             xmlns:mi="using:Material.Icons.Avalonia"
+             x:Class="WellnessStudio.MyDayPage">
+  <Grid>
+    <Grid RowDefinitions="Auto,*">
+      <Grid ColumnDefinitions="*,16,*,16,2*" Margin="0,0,0,18">
+        <Border Classes="card stat">
+          <StackPanel>
+            <TextBlock Classes="caption" Text="BUGÜNKÜ SEANS" />
+            <TextBlock x:Name="TotalText" Classes="statValue" Text="0" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Classes="card stat">
+          <StackPanel>
+            <TextBlock Classes="caption" Text="TAMAMLANAN" />
+            <TextBlock x:Name="DoneText" Classes="statValue" Text="0" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="4" Classes="card stat">
+          <StackPanel>
+            <TextBlock Classes="caption" Text="SIRADAKİ" />
+            <TextBlock x:Name="NextText" Classes="statValue" TextTrimming="CharacterEllipsis" Text="–" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+          <ItemsControl x:Name="DayList">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="local:AppointmentRow">
+                <Border Classes="card listCard" Padding="22,18">
+                  <Grid ColumnDefinitions="92,*,Auto">
+                    <StackPanel>
+                      <TextBlock Classes="statValue" Text="{Binding StartText}" Margin="0" />
+                      <TextBlock Classes="caption" LetterSpacing="0" Text="{Binding MinutesText}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Spacing="8">
+                      <StackPanel Spacing="2">
+                        <TextBlock Classes="h2" Text="{Binding ClientName}" />
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                          <mi:MaterialIcon Kind="{Binding Icon}" Foreground="{Binding ServiceBrush}" Width="15" Height="15" />
+                          <TextBlock Classes="muted" Text="{Binding DetailText}" />
+                        </StackPanel>
+                      </StackPanel>
+                      <Panel HorizontalAlignment="Left">
+                        <Border Classes="pill small" IsVisible="{Binding IsPlanned}"><TextBlock Text="{Binding StatusText}" /></Border>
+                        <Border Classes="pill warning small" IsVisible="{Binding IsCheckedIn}"><TextBlock Text="{Binding StatusText}" /></Border>
+                        <Border Classes="pill success small" IsVisible="{Binding IsCompleted}"><TextBlock Text="{Binding StatusText}" /></Border>
+                        <Border Classes="pill alarm small" IsVisible="{Binding IsNoShow}"><TextBlock Text="{Binding StatusText}" /></Border>
+                      </Panel>
+                      <Border Classes="callout alarm" IsVisible="{Binding HasStartError}">
+                        <Grid ColumnDefinitions="Auto,*">
+                          <mi:MaterialIcon Kind="AlertOctagonOutline" Width="22" Height="22" VerticalAlignment="Top" />
+                          <TextBlock Grid.Column="1" Margin="10,0,0,0" Text="{Binding StartError}" TextWrapping="Wrap" FontWeight="Medium" />
+                        </Grid>
+                      </Border>
+                      <Border Classes="callout warning" IsVisible="{Binding HasInfoWarnings}">
+                        <Grid ColumnDefinitions="Auto,*">
+                          <mi:MaterialIcon Kind="AlertOutline" Width="20" Height="20" VerticalAlignment="Top" />
+                          <TextBlock Grid.Column="1" Margin="10,0,0,0" Text="{Binding InfoWarnings}" TextWrapping="Wrap" />
+                        </Grid>
+                      </Border>
+                      <TextBlock Classes="muted" Text="{Binding GoalText}" IsVisible="{Binding HasGoal}" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <Button Grid.Column="2" Classes="primary" Tag="complete" Content="Seansı tamamla" VerticalAlignment="Top"
+                            Margin="16,0,0,0" IsVisible="{Binding IsOpen}" IsEnabled="{Binding CanComplete}" />
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <Border x:Name="EmptyState" Classes="card" IsVisible="False" Padding="40">
+            <StackPanel HorizontalAlignment="Center" Spacing="10">
+              <mi:MaterialIcon Kind="WeatherSunny" Width="32" Height="32" Foreground="{DynamicResource AccentBrush}" />
+              <TextBlock Classes="h1" Text="Bugün seansınız yok" HorizontalAlignment="Center" />
+              <TextBlock Classes="muted" Text="Yeni randevular takvimde görünür." HorizontalAlignment="Center" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+
+    <Border x:Name="DialogLayer" Classes="scrim" IsVisible="False">
+      <ContentControl x:Name="DialogHost" HorizontalAlignment="Center" VerticalAlignment="Center" />
+    </Border>
+  </Grid>
+</UserControl>

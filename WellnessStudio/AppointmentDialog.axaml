@@ -1,0 +1,89 @@
+<!--
+  RANDEVU FORMU (yeni / düzenle). Takvim sayfasının üstünde, perdenin ortasında açılır.
+  Seçimler değiştikçe danışanın hakkı ve uyarıları canlı gösterilir.
+  Hak yoksa "Paket sat" → satış penceresi → aynı forma dönülür ve randevu kaydedilir.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mi="using:Material.Icons.Avalonia"
+             x:Class="WellnessStudio.AppointmentDialog">
+  <Border Classes="card dialog" Width="620">
+    <StackPanel Spacing="14">
+      <TextBlock x:Name="TitleText" Classes="h1" Text="Yeni randevu" />
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="Danışan" />
+        <ComboBox x:Name="ClientBox" PlaceholderText="Danışan seçin" MaxDropDownHeight="320" />
+      </StackPanel>
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="Hizmet" />
+        <ListBox x:Name="ServiceList" Classes="chips">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+        </ListBox>
+      </StackPanel>
+
+      <Grid ColumnDefinitions="*,14,*">
+        <StackPanel>
+          <TextBlock Classes="label" Text="Cihaz" />
+          <ComboBox x:Name="DeviceBox" PlaceholderText="Cihaz seçin" />
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <TextBlock Classes="label" Text="Terapist" />
+          <ComboBox x:Name="TherapistBox" PlaceholderText="Terapist seçin" />
+        </StackPanel>
+      </Grid>
+
+      <Grid ColumnDefinitions="1.3*,14,*,14,*">
+        <StackPanel>
+          <TextBlock Classes="label" Text="Tarih" />
+          <CalendarDatePicker x:Name="DatePicker" HorizontalAlignment="Stretch"
+                              SelectedDateFormat="Custom" CustomDateFormatString="dd.MM.yyyy"
+                              PlaceholderText="gg.aa.yyyy" />
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <TextBlock Classes="label" Text="Saat" />
+          <ComboBox x:Name="TimeBox" MaxDropDownHeight="280" />
+        </StackPanel>
+        <StackPanel Grid.Column="4">
+          <TextBlock Classes="label" Text="Süre" />
+          <ComboBox x:Name="DurationBox" MaxDropDownHeight="280" />
+        </StackPanel>
+      </Grid>
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="Not (isteğe bağlı)" />
+        <TextBox x:Name="NoteBox" />
+      </StackPanel>
+
+      <!-- Hak durumu: yeşil = üyelik / paket var, kırmızı = hak yok (+ Paket sat) -->
+      <Border x:Name="EntitlementBox" Classes="callout" IsVisible="False">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <mi:MaterialIcon x:Name="EntitlementIcon" Kind="CheckCircleOutline" Width="20" Height="20" VerticalAlignment="Center" />
+          <TextBlock x:Name="EntitlementText" Grid.Column="1" Margin="10,0" TextWrapping="Wrap" VerticalAlignment="Center" FontWeight="Medium" />
+          <Button x:Name="SellButton" Grid.Column="2" Classes="primary" Content="Paket sat" IsVisible="False" />
+        </Grid>
+      </Border>
+
+      <!-- Onam eksik / sağlık uyarıları -->
+      <Border x:Name="InfoBox" Classes="callout warning" IsVisible="False">
+        <Grid ColumnDefinitions="Auto,*">
+          <mi:MaterialIcon Kind="AlertOutline" Width="20" Height="20" VerticalAlignment="Top" />
+          <TextBlock x:Name="InfoText" Grid.Column="1" Margin="10,0,0,0" TextWrapping="Wrap" />
+        </Grid>
+      </Border>
+
+      <Border x:Name="ErrorBox" Classes="pill alarm" IsVisible="False" HorizontalAlignment="Stretch"
+              CornerRadius="{StaticResource ButtonCornerRadius}" Padding="14,10">
+        <TextBlock x:Name="ErrorText" TextWrapping="Wrap" FontWeight="Normal" />
+      </Border>
+
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button x:Name="CancelButton" Classes="ghost" Content="Vazgeç" IsCancel="True" />
+        <Button x:Name="SaveButton" Classes="primary" Content="Kaydet" IsDefault="True" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

@@ -1,0 +1,835 @@
+<!--
+  VELVET DUSK – KONTROL STİLLERİ
+  ==============================
+  Fluent temanın üzerine uygulanan özel stiller. CSS'e benzer seçiciler (selector) kullanılır:
+    Border.card                → Classes="card" verilmiş Border'lar
+    Button.primary:pointerover → fare üzerindeyken
+    /template/                 → kontrolün iç şablonundaki parçaya erişim
+  View'larda sadece Classes="card", Classes="primary" gibi sınıf adları yazılır.
+
+  Tasarım dili: yarı saydam CAM yüzeyler (ince açık kenarlık + yumuşak gölge), hap (pill) biçimli butonlar,
+  tek vurgu ailesi (leylak gradyan). Renkler temaya göre değiştiği için hepsi {DynamicResource}.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mi="using:Material.Icons.Avalonia">
+
+  <!-- ================= PENCERE ================= -->
+  <Style Selector="Window">
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
+    <Setter Property="FontWeight" Value="Light" />
+  </Style>
+
+  <!-- ================= TİPOGRAFİ =================
+       Başlıklar (display, h1, h2, statValue) Cormorant Garamond; geri kalan her şey Jost Light. -->
+  <Style Selector="TextBlock">
+    <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
+  </Style>
+  <Style Selector="TextBlock.display">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontFeatures" Value="+lnum" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeDisplay}" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="TextBlock.h1">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontFeatures" Value="+lnum" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeTitle}" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="TextBlock.h2">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontFeatures" Value="+lnum" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeSubtitle}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <!-- İtalik serif: selamlamadaki ad gibi küçük, "el yazısı" hissi veren vurgular -->
+  <Style Selector="TextBlock.script">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontFeatures" Value="+lnum" />
+    <Setter Property="FontStyle" Value="Italic" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="TextBlock.muted">
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.caption">
+    <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="LetterSpacing" Value="1.2" />
+  </Style>
+  <!-- Vurgulu metin -->
+  <Style Selector="TextBlock.accent">
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <!-- ================= CAM KART ================= -->
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource GlassBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource CardCornerRadius}" />
+    <Setter Property="Padding" Value="{StaticResource CardPadding}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource CardShadow}" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.2" />
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.22" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <!-- "hoverable" kartlar fare üzerine gelince parlar ve hafifçe yükselir. -->
+  <Style Selector="Border.card.hoverable:pointerover">
+    <Setter Property="Background" Value="{DynamicResource GlassStrongBrush}" />
+    <Setter Property="RenderTransform" Value="translateY(-3px)" />
+  </Style>
+  <!-- Öne çıkan cam panel (giriş kartı): daha derin gölge -->
+  <Style Selector="Border.glass">
+    <Setter Property="BoxShadow" Value="{DynamicResource GlowShadowStrong}" />
+  </Style>
+  <!-- Sol menü paneli: koyu cam -->
+  <Style Selector="Border.sidebar">
+    <Setter Property="Background" Value="{DynamicResource SidebarBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource PanelCornerRadius}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource GlowShadowStrong}" />
+  </Style>
+
+  <!-- ================= BUTONLAR ================= -->
+  <!-- Varsayılan buton: hap biçimli cam. Basılınca hafifçe küçülür (dokunsal his). -->
+  <Style Selector="Button">
+    <Setter Property="CornerRadius" Value="{StaticResource PillCornerRadius}" />
+    <Setter Property="Padding" Value="18,9" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Background" Value="{DynamicResource GlassHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="RenderTransform" Value="scale(1)" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.12" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button:pressed">
+    <Setter Property="RenderTransform" Value="scale(0.96)" />
+  </Style>
+  <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GlassStrongBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+  <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GlassHoverBrush}" />
+  </Style>
+  <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GlassHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DividerBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
+  </Style>
+
+  <!-- Ana buton: leylak gradyan, beyaz metin -->
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{DynamicResource AccentGradientBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="FontWeight" Value="Normal" />
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentGradientHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+  </Style>
+  <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentGradientBrush}" />
+  </Style>
+  <Style Selector="Button.primary:disabled">
+    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+  <Style Selector="Button.primary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentGradientBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+  </Style>
+
+  <!-- Hayalet buton: zemin ve kenarlık yok; üzerine gelince cam belirir. -->
+  <Style Selector="Button.ghost">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="Button.ghost:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+
+  <!-- Sadece ikon içeren küçük buton -->
+  <Style Selector="Button.icon">
+    <Setter Property="Padding" Value="9" />
+  </Style>
+  <!-- Yuvarlak cam buton (başlıktaki tema ve çıkış düğmeleri) -->
+  <Style Selector="Button.round">
+    <Setter Property="Width" Value="42" />
+    <Setter Property="Height" Value="42" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Background" Value="{DynamicResource GlassBrush}" />
+  </Style>
+
+  <!-- Segmentli anahtar (sol menüdeki Koyu | Açık): cam kap + içinde iki düğme, seçili olan dolu. -->
+  <Style Selector="Border.segmented">
+    <Setter Property="Background" Value="{DynamicResource InputBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource PillCornerRadius}" />
+    <Setter Property="Padding" Value="4" />
+  </Style>
+  <Style Selector="Button.segment">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="10,7" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="Button.segment.active">
+    <Setter Property="Background" Value="{DynamicResource GlassStrongBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+  <Style Selector="Button.segment.active /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GlassStrongBrush}" />
+  </Style>
+
+  <!-- Kullanıcı rozeti (başlığın sağı): avatar + ad + rol, hap biçimli cam -->
+  <Style Selector="Border.userChip">
+    <Setter Property="Background" Value="{DynamicResource GlassBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource PillCornerRadius}" />
+    <Setter Property="Padding" Value="5,5,18,5" />
+  </Style>
+
+  <!-- ================= METİN KUTUSU / TARİH ================= -->
+  <Style Selector="TextBox">
+    <Setter Property="CornerRadius" Value="{StaticResource ButtonCornerRadius}" />
+    <Setter Property="Padding" Value="12,10" />
+    <Setter Property="Background" Value="{DynamicResource InputBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="PlaceholderForeground" Value="{DynamicResource TextTertiaryBrush}" />
+    <Setter Property="CaretBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="SelectionBrush" Value="{DynamicResource AccentGlowSoftBrush}" />
+  </Style>
+  <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource InputBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentGlowSoftBrush}" />
+  </Style>
+  <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource InputBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BoxShadow" Value="{DynamicResource GlowShadow}" />
+  </Style>
+  <Style Selector="TextBox:focus">
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="CalendarDatePicker">
+    <Setter Property="CornerRadius" Value="{StaticResource ButtonCornerRadius}" />
+    <Setter Property="Background" Value="{DynamicResource InputBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="12,9" />
+  </Style>
+
+  <!-- Açılır liste (randevu formu): metin kutusuyla aynı cam görünüm -->
+  <Style Selector="ComboBox">
+    <Setter Property="CornerRadius" Value="{StaticResource ButtonCornerRadius}" />
+    <Setter Property="Background" Value="{DynamicResource InputBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="12,9" />
+    <Setter Property="MinHeight" Value="42" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+  <Style Selector="ComboBox:pointerover /template/ Border#Background">
+    <Setter Property="Background" Value="{DynamicResource InputBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentGlowSoftBrush}" />
+  </Style>
+  <Style Selector="ComboBox:focus-within /template/ Border#Background">
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <!-- ================= ROZET (PILL) ================= -->
+  <Style Selector="Border.pill">
+    <Setter Property="CornerRadius" Value="{StaticResource PillCornerRadius}" />
+    <Setter Property="Padding" Value="10,3" />
+    <Setter Property="Margin" Value="0,0,6,4" />
+    <Setter Property="Background" Value="{DynamicResource GlassStrongBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Border.pill > TextBlock">
+    <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="Border.pill.success"><Setter Property="Background" Value="{DynamicResource SuccessSoftBrush}" /></Style>
+  <Style Selector="Border.pill.success > TextBlock"><Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" /></Style>
+  <Style Selector="Border.pill.warning"><Setter Property="Background" Value="{DynamicResource WarningSoftBrush}" /></Style>
+  <Style Selector="Border.pill.warning > TextBlock"><Setter Property="Foreground" Value="{DynamicResource WarningBrush}" /></Style>
+  <Style Selector="Border.pill.alarm"><Setter Property="Background" Value="{DynamicResource AlarmSoftBrush}" /></Style>
+  <Style Selector="Border.pill.alarm > TextBlock"><Setter Property="Foreground" Value="{DynamicResource AlarmBrush}" /></Style>
+  <Style Selector="Border.pill.small">
+    <Setter Property="Padding" Value="8,1" />
+  </Style>
+  <Style Selector="Border.pill.small > TextBlock">
+    <Setter Property="FontSize" Value="11" />
+  </Style>
+
+  <!-- ================= SOL MENÜ (ListBox.nav) ================= -->
+  <Style Selector="ListBox.nav">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="ListBox.nav ListBoxItem">
+    <Setter Property="Padding" Value="14,11" />
+    <Setter Property="Margin" Value="0,3" />
+    <Setter Property="CornerRadius" Value="{StaticResource ButtonCornerRadius}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="ListBox.nav ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GlassHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+  <Style Selector="ListBox.nav ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource NavSelectedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+  <Style Selector="ListBox.nav ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource NavSelectedBrush}" />
+  </Style>
+  <Style Selector="ListBox.nav ListBoxItem:selected">
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+
+  <!-- ================= LOGO ================= -->
+  <!-- Leylak gradyan kare + içinde beyaz ikon; arkasında yavaşça nefes alan hale. -->
+  <Style Selector="Border.logoMark">
+    <Setter Property="Background" Value="{DynamicResource AccentGradientBrush}" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="BoxShadow" Value="{DynamicResource GlowShadow}" />
+  </Style>
+  <Style Selector="Border.logoMark > mi|MaterialIcon">
+    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+  </Style>
+
+  <!-- ================= DANIŞAN EKRANI ================= -->
+
+  <!-- Baş harf avatarı -->
+  <Style Selector="Border.avatar">
+    <Setter Property="CornerRadius" Value="{StaticResource PillCornerRadius}" />
+    <Setter Property="Background" Value="{DynamicResource AccentGlowSoftBrush}" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+  <Style Selector="Border.avatar > TextBlock">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontFeatures" Value="+lnum" />
+    <Setter Property="FontSize" Value="17" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentSoftBrush}" />
+  </Style>
+  <!-- Büyük ve vurgulu avatar (danışan kartı başlığı, kullanıcı rozeti) -->
+  <Style Selector="Border.avatar.large, Border.avatar.solid">
+    <Setter Property="Background" Value="{DynamicResource AccentGradientBrush}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource GlowShadow}" />
+  </Style>
+  <Style Selector="Border.avatar.large > TextBlock, Border.avatar.solid > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+  </Style>
+  <Style Selector="Border.avatar.large > TextBlock">
+    <Setter Property="FontSize" Value="26" />
+  </Style>
+
+  <!-- Form etiketleri -->
+  <Style Selector="TextBlock.label">
+    <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="Margin" Value="0,0,16,6" />
+  </Style>
+  <Style Selector="Grid.form">
+    <Setter Property="RowSpacing" Value="10" />
+  </Style>
+
+  <!-- Özet sayı kartları -->
+  <Style Selector="Border.card.stat">
+    <Setter Property="Margin" Value="0,0,12,0" />
+    <Setter Property="Padding" Value="18,16" />
+  </Style>
+  <Style Selector="TextBlock.statValue">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontFeatures" Value="+lnum" />
+    <Setter Property="FontSize" Value="27" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Margin" Value="0,2,0,0" />
+  </Style>
+
+  <!-- Liste kartları (uyarı, paket, üyelik) -->
+  <Style Selector="Border.card.listCard">
+    <Setter Property="Margin" Value="0,0,0,10" />
+    <Setter Property="Padding" Value="18,14" />
+    <Setter Property="CornerRadius" Value="18" />
+  </Style>
+  <Style Selector="Border.card.listCard.blocking">
+    <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
+  </Style>
+  <Style Selector="Border.card.listCard.inactive">
+    <Setter Property="Opacity" Value="0.5" />
+  </Style>
+  <!-- İç içe kart (form içindeki onam kutusu) -->
+  <Style Selector="Border.card.inset">
+    <Setter Property="Background" Value="{DynamicResource InputBrush}" />
+    <Setter Property="BoxShadow" Value="none" />
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="Padding" Value="16,12" />
+  </Style>
+
+  <!-- Onam / hedef durum ikonları -->
+  <Style Selector="mi|MaterialIcon.check">
+    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="20" />
+  </Style>
+  <Style Selector="mi|MaterialIcon.cross">
+    <Setter Property="Foreground" Value="{DynamicResource AlarmBrush}" />
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="20" />
+  </Style>
+
+  <!-- İlerleme çubuğu: ince, yuvarlak, leylak gradyan -->
+  <Style Selector="ProgressBar">
+    <Setter Property="Foreground" Value="{DynamicResource AccentGradientBrush}" />
+    <Setter Property="Background" Value="{DynamicResource GlassStrongBrush}" />
+    <Setter Property="MinHeight" Value="6" />
+    <Setter Property="CornerRadius" Value="3" />
+  </Style>
+
+  <!-- Sekmeler: referanstaki "Market · Wallet · Tools" gibi hap biçimli segmentler -->
+  <Style Selector="TabItem">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="MinHeight" Value="38" />
+    <Setter Property="Padding" Value="18,0" />
+    <Setter Property="Margin" Value="0,0,6,0" />
+    <Setter Property="CornerRadius" Value="{StaticResource PillCornerRadius}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="TabItem /template/ Border#PART_LayoutRoot">
+    <Setter Property="CornerRadius" Value="{StaticResource PillCornerRadius}" />
+  </Style>
+  <!-- Fluent'in seçili sekme alt çizgisi: hap tasarımında gerekmiyor, tamamen gizli. -->
+  <Style Selector="TabItem /template/ Border#PART_SelectedPipe, TabItem:selected /template/ Border#PART_SelectedPipe">
+    <Setter Property="IsVisible" Value="False" />
+    <Setter Property="Opacity" Value="0" />
+  </Style>
+  <Style Selector="TabItem:pointerover /template/ Border#PART_LayoutRoot">
+    <Setter Property="Background" Value="{DynamicResource GlassHoverBrush}" />
+  </Style>
+  <Style Selector="TabItem:selected /template/ Border#PART_LayoutRoot">
+    <Setter Property="Background" Value="{DynamicResource GlassStrongBrush}" />
+  </Style>
+  <Style Selector="TabItem:selected, TabItem:pointerover">
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+
+  <!-- Filtre / ödeme yöntemi çipleri -->
+  <Style Selector="ListBox.chips">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="ListBox.chips ListBoxItem">
+    <Setter Property="CornerRadius" Value="{StaticResource PillCornerRadius}" />
+    <Setter Property="Padding" Value="12,5" />
+    <Setter Property="Margin" Value="0,0,6,6" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="ListBox.chips ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GlassHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+  <Style Selector="ListBox.chips ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource NavSelectedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+
+  <!-- Satır listeleri (danışan listesi, satış seçenekleri) -->
+  <Style Selector="ListBox.rows, ListBox.options">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="ListBox.rows ListBoxItem, ListBox.options ListBoxItem">
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="Padding" Value="12,10" />
+    <Setter Property="Margin" Value="0,1" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="ListBox.options ListBoxItem">
+    <Setter Property="Background" Value="{DynamicResource InputBrush}" />
+    <Setter Property="Margin" Value="0,0,0,8" />
+    <Setter Property="Padding" Value="14,12" />
+  </Style>
+  <Style Selector="ListBox.rows ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter, ListBox.options ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GlassHoverBrush}" />
+  </Style>
+  <Style Selector="ListBox.rows ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter, ListBox.options ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource NavSelectedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <!-- ================= DİYALOG ================= -->
+  <Style Selector="Border.scrim">
+    <Setter Property="Background" Value="{DynamicResource ScrimBrush}" />
+    <Setter Property="CornerRadius" Value="{StaticResource CardCornerRadius}" />
+  </Style>
+  <Style Selector="Border.card.dialog">
+    <Setter Property="Background" Value="{DynamicResource DialogSurfaceBrush}" />
+    <Setter Property="Padding" Value="30,28" />
+    <Setter Property="CornerRadius" Value="{StaticResource PanelCornerRadius}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource DialogShadow}" />
+  </Style>
+  <!-- Diyalog açılışı: hafif büyüyerek ve belirerek gelir. -->
+  <Style Selector="Border.scrim > ContentControl">
+    <Style.Animations>
+      <Animation Duration="0:0:0.28" Easing="CubicEaseOut" FillMode="Forward">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0" />
+          <Setter Property="ScaleTransform.ScaleX" Value="0.96" />
+          <Setter Property="ScaleTransform.ScaleY" Value="0.96" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1" />
+          <Setter Property="ScaleTransform.ScaleX" Value="1" />
+          <Setter Property="ScaleTransform.ScaleY" Value="1" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- ================= TAKVİM ================= -->
+  <!-- Randevu bloğu: hizmet renginde yarı saydam zemin + solda ince renkli şerit (renkler kodda verilir).
+       ClipToBounds: içerik (şerit) bloğun yuvarlak köşelerinden taşmaz. -->
+  <Style Selector="Border.apptBlock">
+    <Setter Property="CornerRadius" Value="9" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.18" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Border.apptBlock:pointerover">
+    <Setter Property="BoxShadow" Value="{DynamicResource GlowShadow}" />
+  </Style>
+  <Style Selector="Border.apptBlock.selected">
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="BoxShadow" Value="{DynamicResource GlowShadowStrong}" />
+  </Style>
+  <Style Selector="Border.apptBlock.completed">
+    <Setter Property="Opacity" Value="0.72" />
+  </Style>
+  <Style Selector="Border.apptBlock.noShow, Border.apptBlock.paired">
+    <Setter Property="Opacity" Value="0.42" />
+  </Style>
+  <Style Selector="TextBlock.blockTitle">
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="TextBlock.blockMeta">
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <!-- Takvim sütun başlığı (haftalık görünümde tıklanınca o güne gider) -->
+  <Style Selector="Button.columnHead">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="4,6" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.columnHead.today TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <!-- Büyük uyarı kutusu: sağlık uyarısı / onam eksik / hak yok -->
+  <Style Selector="Border.callout">
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="Padding" Value="14,12" />
+    <Setter Property="Background" Value="{DynamicResource InputBrush}" />
+  </Style>
+  <Style Selector="Border.callout.alarm"><Setter Property="Background" Value="{DynamicResource AlarmSoftBrush}" /></Style>
+  <Style Selector="Border.callout.alarm TextBlock"><Setter Property="Foreground" Value="{DynamicResource AlarmBrush}" /></Style>
+  <Style Selector="Border.callout.alarm mi|MaterialIcon"><Setter Property="Foreground" Value="{DynamicResource AlarmBrush}" /></Style>
+  <Style Selector="Border.callout.warning"><Setter Property="Background" Value="{DynamicResource WarningSoftBrush}" /></Style>
+  <Style Selector="Border.callout.warning TextBlock"><Setter Property="Foreground" Value="{DynamicResource WarningBrush}" /></Style>
+  <Style Selector="Border.callout.warning mi|MaterialIcon"><Setter Property="Foreground" Value="{DynamicResource WarningBrush}" /></Style>
+  <Style Selector="Border.callout.success"><Setter Property="Background" Value="{DynamicResource SuccessSoftBrush}" /></Style>
+  <Style Selector="Border.callout.success TextBlock"><Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" /></Style>
+  <Style Selector="Border.callout.success mi|MaterialIcon"><Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" /></Style>
+
+  <!-- ================= CİHAZLAR (Aşama 4) ================= -->
+  <Style Selector="Border.card.deviceCard">
+    <Setter Property="Padding" Value="18,16" />
+    <Setter Property="Margin" Value="0,0,12,12" />
+  </Style>
+  <!-- Süresi dolan seans: kart kenarı alarm renginde -->
+  <Style Selector="Border.card.deviceCard.overtime">
+    <Setter Property="BorderBrush" Value="{DynamicResource AlarmBrush}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+  </Style>
+  <Style Selector="Border.card.deviceCard.overtime TextBlock.countdown">
+    <Setter Property="Foreground" Value="{DynamicResource AlarmBrush}" />
+  </Style>
+  <Style Selector="Border.card.deviceCard.maintenance Border.deviceIcon">
+    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+  <Style Selector="Border.deviceIcon">
+    <Setter Property="Width" Value="42" />
+    <Setter Property="Height" Value="42" />
+    <Setter Property="CornerRadius" Value="21" />
+  </Style>
+  <!-- Geri sayım halkası: soluk iz + geçen süre kadar dolan yay -->
+  <Style Selector="Ellipse.ringTrack">
+    <Setter Property="Stroke" Value="{DynamicResource GlassStrongBrush}" />
+    <Setter Property="StrokeThickness" Value="7" />
+    <Setter Property="Margin" Value="4" />
+  </Style>
+  <Style Selector="Arc.ring">
+    <Setter Property="StrokeThickness" Value="7" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="Margin" Value="4" />
+  </Style>
+  <Style Selector="Arc.ring.overtime">
+    <Setter Property="Stroke" Value="{DynamicResource AlarmBrush}" />
+  </Style>
+  <Style Selector="TextBlock.countdown">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontFeatures" Value="+lnum,+tnum" />
+    <Setter Property="FontSize" Value="27" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="TextBlock.warningText">
+    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+  </Style>
+  <Style Selector="ProgressBar.service">
+    <Setter Property="MinHeight" Value="4" />
+    <Setter Property="Height" Value="4" />
+    <Setter Property="CornerRadius" Value="2" />
+  </Style>
+  <Style Selector="ProgressBar.service.due">
+    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+  </Style>
+
+  <!-- ================= KİOSK (Aşama 5) ================= -->
+  <!-- Kiosk dokunmatik ekranda kullanılır: yazılar ve düğmeler büyük, parmakla rahat basılır. -->
+  <Style Selector="TextBlock.kioskTitle">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontFeatures" Value="+lnum" />
+    <Setter Property="FontSize" Value="76" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="TextBlock.kioskHeading">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontFeatures" Value="+lnum" />
+    <Setter Property="FontSize" Value="48" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="TextBlock.kioskLead">
+    <Setter Property="FontSize" Value="20" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.kioskClock">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontFeatures" Value="+lnum,+tnum" />
+    <Setter Property="FontSize" Value="40" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <!-- Telefon ve PIN göstergesi: eşit genişlikte rakamlar, harfler arası boşluk -->
+  <Style Selector="TextBlock.kioskPhone">
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontFeatures" Value="+lnum,+tnum" />
+    <Setter Property="FontSize" Value="44" />
+    <Setter Property="LetterSpacing" Value="3" />
+  </Style>
+  <Style Selector="TextBlock.kioskError">
+    <Setter Property="FontSize" Value="17" />
+    <Setter Property="Foreground" Value="{DynamicResource AlarmBrush}" />
+    <Setter Property="MinHeight" Value="24" />
+  </Style>
+  <Style Selector="Button.kioskPrimary">
+    <Setter Property="FontSize" Value="22" />
+    <Setter Property="Padding" Value="56,18" />
+  </Style>
+  <Style Selector="Button.kioskBack">
+    <Setter Property="FontSize" Value="17" />
+    <Setter Property="Padding" Value="28,12" />
+  </Style>
+  <Style Selector="Button.kioskAction">
+    <Setter Property="FontSize" Value="18" />
+    <Setter Property="Padding" Value="30,14" />
+  </Style>
+  <Style Selector="Border.card.kioskItem">
+    <Setter Property="Padding" Value="22,18" />
+    <Setter Property="Margin" Value="0,0,0,12" />
+  </Style>
+  <!-- Tuş takımı: büyük yuvarlak cam tuşlar -->
+  <Style Selector="Button.key">
+    <Setter Property="Width" Value="88" />
+    <Setter Property="Height" Value="88" />
+    <Setter Property="Margin" Value="9" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="44" />
+    <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+    <Setter Property="FontFeatures" Value="+lnum" />
+    <Setter Property="FontSize" Value="34" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Background" Value="{DynamicResource GlassBrush}" />
+  </Style>
+  <Style Selector="Button.key.soft">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="Button.key.ok">
+    <Setter Property="Background" Value="{DynamicResource AccentGradientBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="Button.key.ok:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentGradientHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+  </Style>
+  <!-- His puanı düğmeleri: ikon + yazı -->
+  <Style Selector="Button.mood">
+    <Setter Property="Width" Value="140" />
+    <Setter Property="Height" Value="140" />
+    <Setter Property="CornerRadius" Value="28" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Background" Value="{DynamicResource GlassBrush}" />
+  </Style>
+  <Style Selector="Button.mood mi|MaterialIcon">
+    <Setter Property="Width" Value="48" />
+    <Setter Property="Height" Value="48" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="Button.mood TextBlock">
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+
+  <!-- ================= ANA SAYFA (Aşama 6) ================= -->
+  <Style Selector="Border.card.dashCard">
+    <Setter Property="Padding" Value="20,16" />
+  </Style>
+  <!-- Kart başlığının sağındaki kısa not ("Son 12 hafta · ₺185.000"). Yer yetmezse başlık değil not kısalır. -->
+  <Style Selector="TextBlock.headerNote">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    <Setter Property="Margin" Value="12,0,0,0" />
+  </Style>
+  <!-- Özet kartın altındaki küçük karşılaştırma yazısı: artış yeşil, düşüş kırmızı, yoksa gri -->
+  <Style Selector="TextBlock.change">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    <Setter Property="Margin" Value="0,2,0,0" />
+  </Style>
+  <Style Selector="TextBlock.change.up">
+    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+  </Style>
+  <Style Selector="TextBlock.change.down">
+    <Setter Property="Foreground" Value="{DynamicResource AlarmBrush}" />
+  </Style>
+  <!-- "Dikkat gerektirenler" ikonu: yakında sarı, acil kırmızı -->
+  <Style Selector="Border.alertIcon">
+    <Setter Property="Width" Value="30" />
+    <Setter Property="Height" Value="30" />
+    <Setter Property="CornerRadius" Value="15" />
+    <Setter Property="Background" Value="{DynamicResource WarningSoftBrush}" />
+  </Style>
+  <Style Selector="Border.alertIcon > mi|MaterialIcon">
+    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+  </Style>
+  <Style Selector="Border.alertIcon.alarm">
+    <Setter Property="Background" Value="{DynamicResource AlarmSoftBrush}" />
+  </Style>
+  <Style Selector="Border.alertIcon.alarm > mi|MaterialIcon">
+    <Setter Property="Foreground" Value="{DynamicResource AlarmBrush}" />
+  </Style>
+
+  <!-- ================= AYARLAR (Aşama 7) ================= -->
+  <!-- Pasif kullanıcı / satıştan kaldırılmış ürün için Border.card.listCard.inactive yukarıda (soluk görünür). -->
+  <!-- Kart içindeki küçük metin butonları (paket ve üyelik satırları) -->
+  <Style Selector="Button.ghost.compact">
+    <Setter Property="Padding" Value="0,4,12,4" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+
+  <!-- ================= ANİMASYONLAR ================= -->
+  <!-- Nabız: canlı göstergeler ve logo halesi için yavaş, yumuşak opaklık dalgası. -->
+  <Style Selector=":is(Control).pulse">
+    <Style.Animations>
+      <Animation Duration="0:0:3" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0.4" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <!-- Nefes: hale yavaşça büyüyüp küçülür (boş durum ikonu, giriş logosu). -->
+  <Style Selector=":is(Control).breathe">
+    <Style.Animations>
+      <Animation Duration="0:0:4" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="ScaleTransform.ScaleX" Value="0.85" />
+          <Setter Property="ScaleTransform.ScaleY" Value="0.85" />
+          <Setter Property="Opacity" Value="0.55" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="ScaleTransform.ScaleX" Value="1.1" />
+          <Setter Property="ScaleTransform.ScaleY" Value="1.1" />
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <!-- Alarm nabzı: daha hızlı (Aşama 4 cihaz alarmları). -->
+  <Style Selector=":is(Control).alarmPulse">
+    <Style.Animations>
+      <Animation Duration="0:0:0.8" IterationCount="INFINITE" PlaybackDirection="Alternate">
+        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0.55" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+</Styles>

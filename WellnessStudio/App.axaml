@@ -1,0 +1,45 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mi="using:Material.Icons.Avalonia"
+             x:Class="WellnessStudio.App"
+             RequestedThemeVariant="Dark">
+  <!-- Açılış teması koyu. Kullanıcının seçimi kayıtlı ise App.axaml.cs açılışta onu uygular. -->
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://WellnessStudio/Colors.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <!-- Fluent temanın hazır renklerini kendi tonlarımızla değiştiriyoruz:
+         CheckBox, takvim gibi hazır kontroller de leylak vurguyu kullanır. -->
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark"
+                               Accent="#B97AA8"
+                               RegionColor="#120F12"
+                               AltHigh="#120F12"
+                               ChromeMediumLow="#1D181C"
+                               ChromeMedium="#282127"
+                               BaseHigh="#F3EEF2"
+                               BaseMedium="#A79CA6"
+                               ErrorText="#EE8597" />
+        <ColorPaletteResources x:Key="Light"
+                               Accent="#9C5E8F"
+                               RegionColor="#F4EFF3"
+                               AltHigh="#FFFFFF"
+                               ChromeMediumLow="#FFFFFF"
+                               ChromeMedium="#F3ECF1"
+                               BaseHigh="#1D171C"
+                               BaseMedium="#6D626B"
+                               ErrorText="#C44660" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <mi:MaterialIconStyles />
+    <!-- Bizim stillerimiz en sonda: sonra gelen stil öncekini ezer. -->
+    <StyleInclude Source="avares://WellnessStudio/Styles.axaml" />
+  </Application.Styles>
+</Application>

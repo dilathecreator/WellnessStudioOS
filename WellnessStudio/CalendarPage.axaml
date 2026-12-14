@@ -1,0 +1,182 @@
+<!--
+  TAKVİM SAYFASI
+  Üst: tarih gezinme (‹ Bugün ›), tarih başlığı, terapist filtresi, Gün | Hafta, "Randevu".
+  Sol: zaman çizelgesi. Gün görünümünde her sütun bir cihaz, hafta görünümünde her sütun bir gün.
+       Sütunlar ve randevu blokları kodda (CalendarPage.axaml.cs → BuildBoard) oluşturulur.
+  Sağ: seçili randevunun ayrıntısı + işlemler, altında günün listesi.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:WellnessStudio"
+             xmlns:mi="using:Material.Icons.Avalonia"
+             x:Class="WellnessStudio.CalendarPage">
+  <Grid>
+    <Grid RowDefinitions="Auto,*">
+
+      <!-- ================= ARAÇ ÇUBUĞU ================= -->
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" Margin="0,0,0,14">
+        <Border Classes="segmented" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="PrevButton" Classes="segment" ToolTip.Tip="Önceki">
+              <mi:MaterialIcon Kind="ChevronLeft" Width="18" Height="18" />
+            </Button>
+            <Button x:Name="TodayButton" Classes="segment" Content="Bugün" Padding="14,7" />
+            <Button x:Name="NextButton" Classes="segment" ToolTip.Tip="Sonraki">
+              <mi:MaterialIcon Kind="ChevronRight" Width="18" Height="18" />
+            </Button>
+          </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Column="1" Margin="18,0,0,0" VerticalAlignment="Center" Spacing="0">
+          <TextBlock x:Name="DateTitle" Classes="h2" />
+          <TextBlock x:Name="DateSubtitle" Classes="caption" />
+        </StackPanel>
+
+        <ComboBox x:Name="TherapistFilter" Grid.Column="2" Width="200" Margin="0,0,10,0" VerticalAlignment="Center"
+                  ToolTip.Tip="Terapiste göre süz" />
+
+        <Border Grid.Column="3" Classes="segmented" Margin="0,0,10,0" VerticalAlignment="Center">
+          <Grid ColumnDefinitions="*,*">
+            <Button x:Name="DayButton" Classes="segment" Content="Gün" Padding="16,7" />
+            <Button x:Name="WeekButton" Grid.Column="1" Classes="segment" Content="Hafta" Padding="16,7" />
+          </Grid>
+        </Border>
+
+        <Button x:Name="NewButton" Grid.Column="4" Classes="primary" ToolTip.Tip="Yeni randevu oluştur">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <mi:MaterialIcon Kind="CalendarPlus" Width="18" Height="18" />
+            <TextBlock Text="Randevu" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </Grid>
+
+      <Grid Grid.Row="1" ColumnDefinitions="*,20,330">
+
+        <!-- ================= ZAMAN ÇİZELGESİ ================= -->
+        <Border Classes="card" Padding="8,10,8,8">
+          <Grid RowDefinitions="Auto,*">
+            <!-- Sütun başlıkları (cihaz adları veya günler) -->
+            <Grid x:Name="HeaderGrid" Margin="0,0,0,6" />
+            <ScrollViewer x:Name="BoardScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+              <Grid x:Name="Board" />
+            </ScrollViewer>
+          </Grid>
+        </Border>
+
+        <!-- ================= SAĞ PANEL ================= -->
+        <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="16">
+
+            <!-- Seçim yokken -->
+            <Border x:Name="HintCard" Classes="card">
+              <StackPanel Spacing="8">
+                <mi:MaterialIcon Kind="GestureTapButton" Width="26" Height="26" HorizontalAlignment="Left"
+                                 Foreground="{DynamicResource AccentBrush}" />
+                <TextBlock Classes="h2" Text="Randevu seçin" />
+                <TextBlock x:Name="HintText" Classes="muted" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+
+            <!-- Seçili randevu -->
+            <Border x:Name="DetailCard" Classes="card" IsVisible="False">
+              <StackPanel Spacing="14">
+                <Grid ColumnDefinitions="Auto,*">
+                  <Border Classes="avatar" Width="46" Height="46">
+                    <TextBlock x:Name="DetailInitials" />
+                  </Border>
+                  <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="DetailName" Classes="h2" TextTrimming="CharacterEllipsis" />
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <mi:MaterialIcon x:Name="DetailServiceIcon" Width="15" Height="15" />
+                      <TextBlock x:Name="DetailService" Classes="muted" />
+                    </StackPanel>
+                  </StackPanel>
+                </Grid>
+
+                <Border x:Name="DetailStatusPill" Classes="pill">
+                  <TextBlock x:Name="DetailStatusText" />
+                </Border>
+
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8">
+                  <TextBlock Classes="label" Text="Saat" />
+                  <TextBlock x:Name="DetailTime" Grid.Column="1" TextWrapping="Wrap" />
+                  <TextBlock Grid.Row="1" Classes="label" Text="Cihaz" />
+                  <TextBlock x:Name="DetailDevice" Grid.Row="1" Grid.Column="1" />
+                  <TextBlock Grid.Row="2" Classes="label" Text="Terapist" />
+                  <TextBlock x:Name="DetailTherapist" Grid.Row="2" Grid.Column="1" />
+                  <TextBlock Grid.Row="3" Classes="label" Text="Hak" />
+                  <TextBlock x:Name="DetailEntitlement" Grid.Row="3" Grid.Column="1" TextWrapping="Wrap" />
+                </Grid>
+
+                <!-- Seans başlatılamıyorsa (onam / sağlık uyarısı) büyük kırmızı kutu -->
+                <Border x:Name="DetailAlarmBox" Classes="callout alarm" IsVisible="False">
+                  <Grid ColumnDefinitions="Auto,*">
+                    <mi:MaterialIcon Kind="AlertOctagonOutline" Width="22" Height="22" VerticalAlignment="Top" />
+                    <TextBlock x:Name="DetailAlarmText" Grid.Column="1" Margin="10,0,0,0" TextWrapping="Wrap" FontWeight="Medium" />
+                  </Grid>
+                </Border>
+                <!-- Bilgi amaçlı sağlık uyarıları -->
+                <Border x:Name="DetailWarningBox" Classes="callout warning" IsVisible="False">
+                  <Grid ColumnDefinitions="Auto,*">
+                    <mi:MaterialIcon Kind="AlertOutline" Width="20" Height="20" VerticalAlignment="Top" />
+                    <TextBlock x:Name="DetailWarningText" Grid.Column="1" Margin="10,0,0,0" TextWrapping="Wrap" />
+                  </Grid>
+                </Border>
+
+                <TextBlock x:Name="DetailNote" Classes="muted" TextWrapping="Wrap" />
+
+                <WrapPanel x:Name="ActionPanel" ItemSpacing="8" LineSpacing="8">
+                  <Button x:Name="CheckInButton" Content="Geldi" ToolTip.Tip="Danışan geldi olarak işaretle" />
+                  <Button x:Name="CompleteButton" Classes="primary" Content="Seansı tamamla" />
+                  <Button x:Name="EditButton" Classes="ghost" Content="Düzenle" />
+                  <Button x:Name="NoShowButton" Classes="ghost" Content="Gelmedi" />
+                  <Button x:Name="CancelAppointmentButton" Classes="ghost" Content="İptal et" />
+                </WrapPanel>
+                <TextBlock x:Name="ActionError" Foreground="{DynamicResource AlarmBrush}" TextWrapping="Wrap" IsVisible="False" />
+              </StackPanel>
+            </Border>
+
+            <!-- Günün listesi -->
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Classes="caption" Text="GÜNÜN LİSTESİ" />
+                  <TextBlock x:Name="AgendaSummary" Grid.Column="1" Classes="caption" LetterSpacing="0" />
+                </Grid>
+                <ListBox x:Name="AgendaList" Classes="rows">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="local:AppointmentRow">
+                      <Grid ColumnDefinitions="48,*,Auto">
+                        <TextBlock Classes="h2" FontSize="17" Text="{Binding StartText}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Spacing="1">
+                          <TextBlock Text="{Binding ClientName}" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
+                          <StackPanel Orientation="Horizontal" Spacing="5">
+                            <mi:MaterialIcon Kind="{Binding Icon}" Foreground="{Binding ServiceBrush}" Width="13" Height="13" />
+                            <TextBlock Classes="caption" LetterSpacing="0" Text="{Binding DetailText}" TextTrimming="CharacterEllipsis" />
+                          </StackPanel>
+                        </StackPanel>
+                        <Panel Grid.Column="2" VerticalAlignment="Center" Margin="6,0,0,0">
+                          <Border Classes="pill small" IsVisible="{Binding IsPlanned}"><TextBlock Text="{Binding StatusText}" /></Border>
+                          <Border Classes="pill warning small" IsVisible="{Binding IsCheckedIn}"><TextBlock Text="{Binding StatusText}" /></Border>
+                          <Border Classes="pill success small" IsVisible="{Binding IsCompleted}"><TextBlock Text="{Binding StatusText}" /></Border>
+                          <Border Classes="pill alarm small" IsVisible="{Binding IsNoShow}"><TextBlock Text="{Binding StatusText}" /></Border>
+                          <Border Classes="pill small" Opacity="0.6" IsVisible="{Binding IsCancelled}"><TextBlock Text="{Binding StatusText}" /></Border>
+                        </Panel>
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock x:Name="AgendaEmpty" Classes="muted" Text="Bu gün için randevu yok." IsVisible="False" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </Grid>
+
+    <!-- ================= DİYALOG KATMANI ================= -->
+    <Border x:Name="DialogLayer" Classes="scrim" IsVisible="False">
+      <ContentControl x:Name="DialogHost" HorizontalAlignment="Center" VerticalAlignment="Center" />
+    </Border>
+  </Grid>
+</UserControl>

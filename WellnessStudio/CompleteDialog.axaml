@@ -1,0 +1,57 @@
+<!--
+  SEANSI TAMAMLA. Hangi haktan düşüleceği önceden gösterilir; isteğe bağlı his puanı ve seans notu girilir.
+  Onam eksikse veya sağlık uyarısı hizmeti engelliyorsa kırmızı kutu çıkar ve tamamlama düğmesi kapalı olur.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mi="using:Material.Icons.Avalonia"
+             x:Class="WellnessStudio.CompleteDialog">
+  <Border Classes="card dialog" Width="500">
+    <StackPanel Spacing="14">
+      <StackPanel Spacing="0">
+        <TextBlock Classes="h1" Text="Seansı tamamla" />
+        <TextBlock x:Name="SummaryText" Classes="muted" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <Border x:Name="EntitlementBox" Classes="callout">
+        <Grid ColumnDefinitions="Auto,*">
+          <mi:MaterialIcon x:Name="EntitlementIcon" Width="20" Height="20" VerticalAlignment="Center" />
+          <TextBlock x:Name="EntitlementText" Grid.Column="1" Margin="10,0,0,0" TextWrapping="Wrap" FontWeight="Medium" />
+        </Grid>
+      </Border>
+
+      <Border x:Name="AlarmBox" Classes="callout alarm" IsVisible="False">
+        <Grid ColumnDefinitions="Auto,*">
+          <mi:MaterialIcon Kind="AlertOctagonOutline" Width="22" Height="22" VerticalAlignment="Top" />
+          <TextBlock x:Name="AlarmText" Grid.Column="1" Margin="10,0,0,0" TextWrapping="Wrap" FontWeight="Medium" />
+        </Grid>
+      </Border>
+
+      <StackPanel Spacing="4">
+        <TextBlock Classes="label" Text="His puanı" />
+        <ListBox x:Name="ScoreList" Classes="chips">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+        </ListBox>
+        <TextBlock Classes="caption" LetterSpacing="0" TextWrapping="Wrap"
+                   Text="Danışana seans sonrası kendini nasıl hissettiğini sorun: 1 (hiç iyi değil) – 5 (çok iyi)." />
+      </StackPanel>
+
+      <StackPanel>
+        <TextBlock Classes="label" Text="Seans notu (isteğe bağlı)" />
+        <TextBox x:Name="NoteBox" AcceptsReturn="True" TextWrapping="Wrap" Height="64" />
+      </StackPanel>
+
+      <Border x:Name="ErrorBox" Classes="pill alarm" IsVisible="False" HorizontalAlignment="Stretch"
+              CornerRadius="{StaticResource ButtonCornerRadius}" Padding="14,10">
+        <TextBlock x:Name="ErrorText" TextWrapping="Wrap" FontWeight="Normal" />
+      </Border>
+
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button x:Name="CancelButton" Classes="ghost" Content="Vazgeç" IsCancel="True" />
+        <Button x:Name="ConfirmButton" Classes="primary" Content="Seansı tamamla" IsDefault="True" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

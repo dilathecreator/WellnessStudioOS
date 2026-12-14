@@ -1,0 +1,57 @@
+<!--
+  BAKIM PENCERESİ (sadece yönetici). İki hali var:
+    Bakıma al      → not yazılır; bu cihazın açık randevuları uyarı olarak listelenir.
+    Bakımdan çıkar → cihaz yeniden randevuya açılır, kullanım sayacı sıfırlanır.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:WellnessStudio"
+             xmlns:mi="using:Material.Icons.Avalonia"
+             x:Class="WellnessStudio.MaintenanceDialog">
+  <Border Classes="card dialog" Width="500">
+    <StackPanel Spacing="14">
+      <StackPanel Spacing="2">
+        <TextBlock x:Name="TitleText" Classes="h1" />
+        <TextBlock x:Name="InfoText" Classes="muted" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <StackPanel x:Name="NotePanel">
+        <TextBlock Classes="label" Text="Bakım notu (isteğe bağlı)" />
+        <TextBox x:Name="NoteBox" PlaceholderText="Örn: lamba kontrolü, su değişimi, filtre" MaxLength="120" />
+      </StackPanel>
+
+      <Border x:Name="AffectedBox" Classes="callout warning">
+        <Grid ColumnDefinitions="Auto,*">
+          <mi:MaterialIcon Kind="AlertOutline" Width="20" Height="20" VerticalAlignment="Top" />
+          <StackPanel Grid.Column="1" Margin="10,0,0,0" Spacing="6">
+            <TextBlock x:Name="AffectedText" TextWrapping="Wrap" FontWeight="Medium" />
+            <ItemsControl x:Name="AffectedList">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="local:AppointmentRow">
+                  <TextBlock FontSize="13" TextTrimming="CharacterEllipsis">
+                    <Run Text="{Binding DayText}" />
+                    <Run Text="{Binding StartText}" />
+                    <Run Text=" · " />
+                    <Run Text="{Binding ClientName}" />
+                    <Run Text=" · " />
+                    <Run Text="{Binding ServiceText}" />
+                  </TextBlock>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Border x:Name="ErrorBox" Classes="pill alarm" IsVisible="False" HorizontalAlignment="Stretch"
+              CornerRadius="{StaticResource ButtonCornerRadius}" Padding="14,10">
+        <TextBlock x:Name="ErrorText" TextWrapping="Wrap" FontWeight="Normal" />
+      </Border>
+
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button x:Name="CancelButton" Classes="ghost" Content="Vazgeç" IsCancel="True" />
+        <Button x:Name="ConfirmButton" Classes="primary" IsDefault="True" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

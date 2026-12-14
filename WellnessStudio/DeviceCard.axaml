@@ -1,0 +1,116 @@
+<!--
+  CİHAZ KARTI (Cihazlar sayfasında her cihaz için bir tane).
+  Üstte cihaz adı ve durum rozeti; ortada duruma göre değişen alan:
+    Seansta / Süre doldu → geri sayım halkası + danışan bilgisi
+    Sırada              → bekleyen danışan + "Seansı başlat"
+    Boş                 → sıradaki randevu
+    Bakımda             → bakım notu ve etkilenen randevular
+  Altta bugünkü doluluk ve bakım sayacı. Metinleri DeviceCard.axaml.cs içindeki Show() her saniye yeniler.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mi="using:Material.Icons.Avalonia"
+             x:Class="WellnessStudio.DeviceCard">
+  <Border x:Name="CardBorder" Classes="card deviceCard">
+    <Grid RowDefinitions="Auto,*,Auto,Auto">
+
+      <!-- Başlık: ikon, ad, tür ve durum rozeti -->
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+        <Border x:Name="IconBadge" Classes="deviceIcon">
+          <mi:MaterialIcon x:Name="DeviceIcon" Width="20" Height="20" />
+        </Border>
+        <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
+          <TextBlock x:Name="NameText" Classes="h2" TextTrimming="CharacterEllipsis" />
+          <TextBlock x:Name="TypeText" Classes="muted" FontSize="12" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <!-- Bakıma al (sadece yönetici): küçük anahtar ikonu -->
+        <Button x:Name="ToolButton" Grid.Column="2" Classes="ghost icon" VerticalAlignment="Top" Margin="0,-6,4,0"
+                ToolTip.Tip="Bakıma al">
+          <mi:MaterialIcon Kind="WrenchOutline" Width="17" Height="17" />
+        </Button>
+        <Border x:Name="StatusPill" Grid.Column="3" Classes="pill small" VerticalAlignment="Top">
+          <TextBlock x:Name="StatusText" />
+        </Border>
+      </Grid>
+
+      <!-- Duruma göre değişen alan -->
+      <Panel Grid.Row="1" Margin="0,12,0,12" MinHeight="108">
+
+        <!-- Seans sürüyor: geri sayım halkası -->
+        <Grid x:Name="SessionPanel" ColumnDefinitions="Auto,*" IsVisible="False">
+          <Panel Width="108" Height="108" VerticalAlignment="Top">
+            <Ellipse Classes="ringTrack" />
+            <Arc x:Name="ProgressArc" Classes="ring" StartAngle="-90" SweepAngle="0" />
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+              <TextBlock x:Name="RemainingText" Classes="countdown" HorizontalAlignment="Center" />
+              <TextBlock x:Name="RemainingCaption" Classes="caption" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Panel>
+          <StackPanel Grid.Column="1" Margin="16,2,0,0" Spacing="2">
+            <TextBlock x:Name="SessionClient" Classes="h2" TextWrapping="Wrap" />
+            <TextBlock x:Name="SessionService" Classes="muted" TextWrapping="Wrap" />
+            <TextBlock x:Name="SessionTherapist" Classes="muted" TextWrapping="Wrap" />
+            <TextBlock x:Name="SessionTimes" Classes="caption" LetterSpacing="0" TextWrapping="Wrap" Margin="0,2,0,0" />
+            <Border x:Name="MineTag" Classes="pill small" HorizontalAlignment="Left" Margin="0,4,0,0">
+              <TextBlock Text="Sizin seansınız" />
+            </Border>
+          </StackPanel>
+        </Grid>
+
+        <!-- Seans saati geldi / danışan bekliyor -->
+        <StackPanel x:Name="WaitingPanel" Spacing="3" IsVisible="False">
+          <TextBlock x:Name="WaitingCaption" Classes="caption" />
+          <TextBlock x:Name="WaitingClient" Classes="h2" FontSize="24" TextTrimming="CharacterEllipsis" />
+          <TextBlock x:Name="WaitingDetail" Classes="muted" TextWrapping="Wrap" />
+          <Border x:Name="StartErrorBox" Classes="callout alarm" Margin="0,6,0,0" Padding="12,8">
+            <Grid ColumnDefinitions="Auto,*">
+              <mi:MaterialIcon Kind="AlertOctagonOutline" Width="18" Height="18" VerticalAlignment="Top" />
+              <TextBlock x:Name="StartErrorText" Grid.Column="1" Margin="8,0,0,0" TextWrapping="Wrap" FontSize="13" />
+            </Grid>
+          </Border>
+        </StackPanel>
+
+        <!-- Boş -->
+        <StackPanel x:Name="IdlePanel" Spacing="4" VerticalAlignment="Center" IsVisible="False">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <mi:MaterialIcon Kind="CheckCircleOutline" Width="22" Height="22" Foreground="{DynamicResource SuccessBrush}" />
+            <TextBlock Classes="h2" Text="Şu an boş" />
+          </StackPanel>
+          <TextBlock x:Name="IdleDetail" Classes="muted" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- Bakımda -->
+        <StackPanel x:Name="MaintenancePanel" Spacing="8" IsVisible="False">
+          <Border Classes="callout warning">
+            <Grid ColumnDefinitions="Auto,*">
+              <mi:MaterialIcon Kind="Wrench" Width="20" Height="20" VerticalAlignment="Top" />
+              <StackPanel Grid.Column="1" Margin="10,0,0,0" Spacing="2">
+                <TextBlock x:Name="MaintenanceSinceText" FontWeight="Medium" TextWrapping="Wrap" />
+                <TextBlock x:Name="MaintenanceNoteText" TextWrapping="Wrap" FontSize="13" />
+              </StackPanel>
+            </Grid>
+          </Border>
+          <TextBlock x:Name="AffectedText" Classes="muted" TextWrapping="Wrap" />
+        </StackPanel>
+      </Panel>
+
+      <!-- İşlemler -->
+      <WrapPanel x:Name="ActionPanel" Grid.Row="2" ItemSpacing="8" LineSpacing="8" Margin="0,0,0,12">
+        <Button x:Name="StartButton" Classes="primary" Content="Seansı başlat" />
+        <Button x:Name="FinishButton" Classes="primary" Content="Seansı bitir" />
+        <Button x:Name="UndoButton" Classes="ghost" Content="Başlatmayı geri al" />
+        <Button x:Name="EndMaintenanceButton" Classes="primary" Content="Bakımdan çıkar" />
+      </WrapPanel>
+
+      <!-- Alt bilgi: bugünkü doluluk ve bakım sayacı -->
+      <StackPanel Grid.Row="3" Spacing="7">
+        <Border Height="1" Background="{DynamicResource DividerBrush}" />
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock x:Name="TodayText" Classes="muted" FontSize="12" />
+          <TextBlock x:Name="ServiceText" Grid.Column="1" Classes="muted" FontSize="12" />
+        </Grid>
+        <ProgressBar x:Name="ServiceBar" Classes="service" Minimum="0" Maximum="100" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>

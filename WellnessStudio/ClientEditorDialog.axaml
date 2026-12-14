@@ -1,0 +1,58 @@
+<!--
+  DANIŞAN FORMU (yeni / düzenle). Danışanlar sayfasının üstünde, perdenin ortasında açılır.
+  Kaydet → kurallar kontrol edilir; hata varsa kırmızı kutuda listelenir, yoksa kaydedilip kapanır.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="WellnessStudio.ClientEditorDialog">
+  <Border Classes="card dialog" Width="560">
+    <StackPanel Spacing="14">
+      <TextBlock x:Name="TitleText" Classes="h1" Text="Yeni danışan" />
+      <Grid ColumnDefinitions="*,14,*" RowDefinitions="Auto,Auto,Auto">
+        <StackPanel>
+          <TextBlock Classes="label" Text="Ad" />
+          <TextBox x:Name="FirstNameBox" />
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <TextBlock Classes="label" Text="Soyad" />
+          <TextBox x:Name="LastNameBox" />
+        </StackPanel>
+        <StackPanel Grid.Row="1" Margin="0,12,0,0">
+          <TextBlock Classes="label" Text="Telefon" />
+          <TextBox x:Name="PhoneBox" PlaceholderText="0532 123 45 67" />
+        </StackPanel>
+        <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,12,0,0">
+          <TextBlock Classes="label" Text="E-posta" />
+          <TextBox x:Name="EmailBox" />
+        </StackPanel>
+        <StackPanel Grid.Row="2" Margin="0,12,0,0">
+          <TextBlock Classes="label" Text="Doğum tarihi" />
+          <CalendarDatePicker x:Name="BirthPicker" HorizontalAlignment="Stretch"
+                              SelectedDateFormat="Custom" CustomDateFormatString="dd.MM.yyyy"
+                              PlaceholderText="gg.aa.yyyy" />
+        </StackPanel>
+      </Grid>
+      <StackPanel>
+        <TextBlock Classes="label" Text="Notlar" />
+        <TextBox x:Name="NotesBox" AcceptsReturn="True" TextWrapping="Wrap" Height="72" />
+      </StackPanel>
+      <Border Classes="card inset">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="caption" Text="ONAM DURUMU" />
+          <CheckBox x:Name="KvkkCheck" Content="KVKK aydınlatma metni onaylandı" />
+          <CheckBox x:Name="RiskCheck" Content="Risk ve sorumluluk formu imzalandı" />
+          <TextBlock Classes="caption" LetterSpacing="0" TextWrapping="Wrap"
+                     Text="İki onam da işaretlenmeden bu danışan için seans başlatılamaz." />
+        </StackPanel>
+      </Border>
+      <Border x:Name="ErrorBox" Classes="pill alarm" IsVisible="False" HorizontalAlignment="Stretch"
+              CornerRadius="{StaticResource ButtonCornerRadius}" Padding="14,10">
+        <TextBlock x:Name="ErrorText" TextWrapping="Wrap" FontWeight="Normal" />
+      </Border>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button x:Name="CancelButton" Classes="ghost" Content="Vazgeç" IsCancel="True" />
+        <Button x:Name="SaveButton" Classes="primary" Content="Kaydet" IsDefault="True" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

@@ -1,0 +1,157 @@
+<!--
+  KİOSK PENCERESİ (tam ekran). Stüdyo girişindeki tablet / ekranda danışanın kendisi kullanır.
+  Ekranlar (aynı anda biri görünür):
+    Hoş geldiniz → Telefon numarası → Bugünkü randevular → (Giriş yap | Seansı puanla) → Teşekkürler
+    Kilit simgesi → Yönetici PIN'i → pencere kapanır
+  Bir süre dokunulmazsa ana ekrana döner. Danışanın telefonu ve sağlık bilgisi ekrana yazılmaz.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:WellnessStudio"
+        xmlns:mi="using:Material.Icons.Avalonia"
+        x:Class="WellnessStudio.KioskWindow"
+        Title="Wellness Studio OS · Kiosk"
+        WindowState="FullScreen"
+        Background="{DynamicResource BackgroundBrush}">
+  <Panel>
+    <local:AuroraBackground />
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="56,40">
+      <!-- Üst: stüdyo adı ve saat -->
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+          <Border Classes="logoMark" Width="48" Height="48" CornerRadius="16">
+            <mi:MaterialIcon Kind="SpaOutline" Width="24" Height="24" />
+          </Border>
+          <TextBlock x:Name="StudioNameText" Classes="h1" VerticalAlignment="Center" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+          <TextBlock x:Name="ClockText" Classes="kioskClock" HorizontalAlignment="Right" />
+          <TextBlock x:Name="DateText" Classes="muted" HorizontalAlignment="Right" />
+        </StackPanel>
+      </Grid>
+
+      <Panel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+
+        <!-- 1) Hoş geldiniz -->
+        <StackPanel x:Name="WelcomePanel" Spacing="22" HorizontalAlignment="Center">
+          <Grid Width="96" Height="96" HorizontalAlignment="Center" Margin="0,0,0,12">
+            <Ellipse Classes="breathe" Fill="{DynamicResource AccentHaloBrush}" Width="190" Height="190" Margin="-47" />
+            <Border Classes="logoMark" Width="96" Height="96" CornerRadius="32">
+              <mi:MaterialIcon Kind="SpaOutline" Width="44" Height="44" />
+            </Border>
+          </Grid>
+          <TextBlock Classes="kioskTitle" Text="Hoş geldiniz" HorizontalAlignment="Center" />
+          <TextBlock Classes="kioskLead" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="620"
+                     Text="Randevunuza giriş yapmak veya seansınızı değerlendirmek için dokunun." />
+          <Button x:Name="BeginButton" Classes="primary kioskPrimary" Content="Başlayın" HorizontalAlignment="Center" Margin="0,12,0,0" />
+        </StackPanel>
+
+        <!-- 2) Telefon numarası -->
+        <StackPanel x:Name="PhonePanel" Spacing="18" HorizontalAlignment="Center" IsVisible="False">
+          <TextBlock Classes="kioskHeading" Text="Telefon numaranız" HorizontalAlignment="Center" />
+          <TextBlock Classes="kioskLead" Text="Kayıtlı cep telefonu numaranızı yazın." HorizontalAlignment="Center" />
+          <TextBlock x:Name="PhoneText" Classes="kioskPhone" HorizontalAlignment="Center" />
+          <TextBlock x:Name="PhoneError" Classes="kioskError" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="520" />
+          <local:Keypad x:Name="PhoneKeypad" />
+          <Button x:Name="PhoneBackButton" Classes="ghost kioskBack" Content="Vazgeç" HorizontalAlignment="Center" />
+        </StackPanel>
+
+        <!-- 3) Bugünkü randevular -->
+        <StackPanel x:Name="ListPanel" Spacing="16" Width="760" IsVisible="False">
+          <TextBlock x:Name="ListTitle" Classes="kioskHeading" HorizontalAlignment="Center" />
+          <TextBlock x:Name="ListLead" Classes="kioskLead" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+          <ItemsControl x:Name="AppointmentList" Margin="0,8,0,0">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="local:KioskItem">
+                <Border Classes="card kioskItem">
+                  <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Border Classes="deviceIcon" Width="56" Height="56" CornerRadius="28" Background="{DynamicResource GlassStrongBrush}">
+                      <mi:MaterialIcon Kind="{Binding Icon}" Foreground="{Binding ServiceBrush}" Width="26" Height="26" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="18,0,12,0" VerticalAlignment="Center" Spacing="2">
+                      <TextBlock Classes="h2" FontSize="26">
+                        <Run Text="{Binding TimeText}" />
+                        <Run Text="  " />
+                        <Run Text="{Binding ServiceText}" />
+                      </TextBlock>
+                      <TextBlock Classes="muted" FontSize="16" Text="{Binding DetailText}" />
+                    </StackPanel>
+                    <Panel Grid.Column="2" VerticalAlignment="Center">
+                      <Button Classes="primary kioskAction" Tag="checkin" Content="Giriş yap" IsVisible="{Binding CanCheckIn}" />
+                      <Button Classes="primary kioskAction" Tag="rate" Content="Değerlendir" IsVisible="{Binding CanRate}" />
+                      <TextBlock Classes="muted" FontSize="16" MaxWidth="220" TextWrapping="Wrap" TextAlignment="Right"
+                                 Text="{Binding StatusText}" IsVisible="{Binding HasStatus}" />
+                    </Panel>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button x:Name="ListBackButton" Classes="ghost kioskBack" Content="Ana ekrana dön" HorizontalAlignment="Center" />
+        </StackPanel>
+
+        <!-- 4) Seansı puanla -->
+        <StackPanel x:Name="RatePanel" Spacing="18" HorizontalAlignment="Center" IsVisible="False">
+          <TextBlock Classes="kioskHeading" Text="Seansınız nasıldı?" HorizontalAlignment="Center" />
+          <TextBlock x:Name="RateLead" Classes="kioskLead" HorizontalAlignment="Center" />
+          <StackPanel x:Name="MoodButtons" Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center" Margin="0,16,0,8">
+            <Button Classes="mood" Tag="1">
+              <StackPanel Spacing="8"><mi:MaterialIcon Kind="EmoticonSadOutline" /><TextBlock Text="Hiç iyi değil" /></StackPanel>
+            </Button>
+            <Button Classes="mood" Tag="2">
+              <StackPanel Spacing="8"><mi:MaterialIcon Kind="EmoticonConfusedOutline" /><TextBlock Text="Pek iyi değil" /></StackPanel>
+            </Button>
+            <Button Classes="mood" Tag="3">
+              <StackPanel Spacing="8"><mi:MaterialIcon Kind="EmoticonNeutralOutline" /><TextBlock Text="Normal" /></StackPanel>
+            </Button>
+            <Button Classes="mood" Tag="4">
+              <StackPanel Spacing="8"><mi:MaterialIcon Kind="EmoticonHappyOutline" /><TextBlock Text="İyi" /></StackPanel>
+            </Button>
+            <Button Classes="mood" Tag="5">
+              <StackPanel Spacing="8"><mi:MaterialIcon Kind="EmoticonExcitedOutline" /><TextBlock Text="Çok iyi" /></StackPanel>
+            </Button>
+          </StackPanel>
+          <Button x:Name="RateBackButton" Classes="ghost kioskBack" Content="Vazgeç" HorizontalAlignment="Center" />
+        </StackPanel>
+
+        <!-- 5) Teşekkürler -->
+        <StackPanel x:Name="DonePanel" Spacing="16" HorizontalAlignment="Center" MaxWidth="720" IsVisible="False">
+          <Grid Width="96" Height="96" HorizontalAlignment="Center" Margin="0,0,0,10">
+            <Ellipse Classes="breathe" Fill="{DynamicResource SuccessSoftBrush}" Width="170" Height="170" Margin="-37" />
+            <mi:MaterialIcon Kind="CheckCircleOutline" Width="84" Height="84" Foreground="{DynamicResource SuccessBrush}" />
+          </Grid>
+          <TextBlock x:Name="DoneTitle" Classes="kioskHeading" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+          <TextBlock x:Name="DoneDetail" Classes="kioskLead" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+          <Border x:Name="ReceptionBox" Classes="callout warning" HorizontalAlignment="Center" Padding="22,14">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <mi:MaterialIcon Kind="AccountTieOutline" Width="26" Height="26" />
+              <TextBlock FontSize="18" FontWeight="Medium" VerticalAlignment="Center" Text="Seansınızdan önce lütfen resepsiyona uğrayın." />
+            </StackPanel>
+          </Border>
+          <TextBlock x:Name="ReturnText" Classes="caption" HorizontalAlignment="Center" Margin="0,12,0,0" />
+          <Button x:Name="DoneButton" Classes="ghost kioskBack" Content="Tamam" HorizontalAlignment="Center" />
+        </StackPanel>
+
+        <!-- 6) Yönetici PIN'i (çıkış) -->
+        <StackPanel x:Name="PinPanel" Spacing="16" HorizontalAlignment="Center" IsVisible="False">
+          <TextBlock Classes="kioskHeading" Text="Kiosktan çıkış" HorizontalAlignment="Center" />
+          <TextBlock Classes="kioskLead" Text="Yönetici PIN'ini girin." HorizontalAlignment="Center" />
+          <TextBlock x:Name="PinDots" Classes="kioskPhone" HorizontalAlignment="Center" />
+          <TextBlock x:Name="PinError" Classes="kioskError" HorizontalAlignment="Center" TextAlignment="Center" />
+          <local:Keypad x:Name="PinKeypad" />
+          <Button x:Name="PinBackButton" Classes="ghost kioskBack" Content="Vazgeç" HorizontalAlignment="Center" />
+        </StackPanel>
+      </Panel>
+
+      <!-- Alt: çıkış kilidi ve gizlilik notu -->
+      <Grid Grid.Row="2" ColumnDefinitions="Auto,*">
+        <Button x:Name="LockButton" Classes="ghost icon" ToolTip.Tip="Kiosktan çıkış (yönetici)">
+          <mi:MaterialIcon Kind="LockOutline" Width="20" Height="20" />
+        </Button>
+        <TextBlock Grid.Column="1" Classes="caption" LetterSpacing="0" HorizontalAlignment="Right" VerticalAlignment="Center"
+                   Text="Telefon numaranız ve sağlık bilgileriniz bu ekranda gösterilmez." />
+      </Grid>
+    </Grid>
+  </Panel>
+</Window>

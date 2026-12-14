@@ -1,0 +1,194 @@
+<!--
+  AYARLAR (sadece yönetici). Üç sekme:
+    Stüdyo: stüdyo adı, hizmetlerin varsayılan seans süreleri, kiosk PIN'i.
+    Kullanıcılar: personel listesi; yeni kullanıcı, düzenleme / şifre sıfırlama, pasif yapma.
+    Paketler ve üyelikler: satıştaki ürünler; yeni, düzenle, satıştan kaldır.
+  Kurallar SettingsRules'ta; formlar UserDialog ve TemplateDialog.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:WellnessStudio"
+             xmlns:mi="using:Material.Icons.Avalonia"
+             x:Class="WellnessStudio.SettingsPage">
+  <!-- Paket ve üyelik listeleri aynı satır görünümünü kullanır. -->
+  <UserControl.Resources>
+    <DataTemplate x:Key="TemplateRowTemplate" x:DataType="local:TemplateRow">
+      <Border Classes="card listCard" Classes.inactive="{Binding !IsActive}">
+        <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
+          <mi:MaterialIcon Kind="{Binding Icon}" Foreground="{Binding Brush}" Width="22" Height="22" VerticalAlignment="Top" />
+          <StackPanel Grid.Column="1" Margin="12,0" Spacing="2">
+            <TextBlock Text="{Binding Name}" FontWeight="Medium" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" FontSize="13" Text="{Binding Detail}" TextWrapping="Wrap" />
+          </StackPanel>
+          <StackPanel Grid.Column="2" HorizontalAlignment="Right" Spacing="4">
+            <TextBlock Classes="h2" FontSize="20" Text="{Binding PriceText}" HorizontalAlignment="Right" />
+            <Border Classes="pill small success" IsVisible="{Binding IsActive}" HorizontalAlignment="Right">
+              <TextBlock Text="Satışta" />
+            </Border>
+            <Border Classes="pill small" IsVisible="{Binding !IsActive}" HorizontalAlignment="Right">
+              <TextBlock Text="Satışta değil" />
+            </Border>
+          </StackPanel>
+          <!-- Butonlar adın hizasından başlar; eksi kenar boşluğu buton iç boşluğunu dengeler. -->
+          <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="4" Margin="0,4,0,-6">
+            <Button Classes="ghost compact" Tag="edit" Content="Düzenle" />
+            <Button Classes="ghost compact" Tag="toggle" Content="{Binding ToggleText}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </UserControl.Resources>
+  <Grid>
+    <TabControl>
+
+      <!-- ================= STÜDYO ================= -->
+      <TabItem Header="Stüdyo">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <Grid ColumnDefinitions="*,16,*" Margin="0,4,0,0">
+            <Border Classes="card" VerticalAlignment="Top">
+              <StackPanel Spacing="14">
+                <TextBlock Classes="h2" Text="Stüdyo bilgileri" />
+                <StackPanel>
+                  <TextBlock Classes="label" Text="Stüdyo adı (kiosk ekranında görünür)" />
+                  <TextBox x:Name="StudioNameBox" />
+                </StackPanel>
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="label" Text="Varsayılan seans süreleri (dakika)" />
+                  <ItemsControl x:Name="MinutesList">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="local:MinutesRow">
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,0,0,8">
+                          <mi:MaterialIcon Kind="{Binding Icon}" Foreground="{Binding Brush}" Width="18" Height="18" />
+                          <TextBlock Grid.Column="1" Text="{Binding Name}" Margin="10,0" VerticalAlignment="Center" />
+                          <TextBox Grid.Column="2" Width="80" Text="{Binding Text}" HorizontalContentAlignment="Right" />
+                          <TextBlock Grid.Column="3" Classes="muted" Text="dk" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <TextBlock Classes="caption" LetterSpacing="0" TextWrapping="Wrap"
+                             Text="Süre yeni randevu formunda önerilir; verilmiş randevuların süresi değişmez." />
+                </StackPanel>
+                <Border x:Name="StudioMessage" Classes="pill" IsVisible="False" HorizontalAlignment="Stretch"
+                        CornerRadius="{StaticResource ButtonCornerRadius}" Padding="14,10">
+                  <TextBlock x:Name="StudioMessageText" TextWrapping="Wrap" FontWeight="Normal" />
+                </Border>
+                <Button x:Name="SaveStudioButton" Classes="primary" Content="Kaydet" HorizontalAlignment="Left" />
+              </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Column="2" Spacing="16">
+              <Border Classes="card">
+                <StackPanel Spacing="14">
+                  <TextBlock Classes="h2" Text="Kiosk PIN'i" />
+                  <TextBlock Classes="muted" TextWrapping="Wrap"
+                             Text="Tam ekran kiosktan çıkmak için gereken 4 haneli PIN. Personel dışında kimseyle paylaşmayın." />
+                  <Grid ColumnDefinitions="*,14,*">
+                    <StackPanel>
+                      <TextBlock Classes="label" Text="Yeni PIN" />
+                      <TextBox x:Name="PinBox" PasswordChar="●" MaxLength="4" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                      <TextBlock Classes="label" Text="Yeni PIN (tekrar)" />
+                      <TextBox x:Name="PinAgainBox" PasswordChar="●" MaxLength="4" />
+                    </StackPanel>
+                  </Grid>
+                  <Border x:Name="PinMessage" Classes="pill" IsVisible="False" HorizontalAlignment="Stretch"
+                          CornerRadius="{StaticResource ButtonCornerRadius}" Padding="14,10">
+                    <TextBlock x:Name="PinMessageText" TextWrapping="Wrap" FontWeight="Normal" />
+                  </Border>
+                  <Button x:Name="SavePinButton" Classes="primary" Content="PIN'i değiştir" HorizontalAlignment="Left" />
+                </StackPanel>
+              </Border>
+
+              <Border Classes="card">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="h2" Text="Veri dosyası" />
+                  <TextBlock Classes="muted" TextWrapping="Wrap"
+                             Text="Bütün veriler bu bilgisayarda tek bir dosyada tutulur. Yedek almak için uygulama kapalıyken bu dosyayı kopyalayın." />
+                  <SelectableTextBlock x:Name="DataPathText" FontSize="13" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </Grid>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- ================= KULLANICILAR ================= -->
+      <TabItem Header="Kullanıcılar">
+        <Grid RowDefinitions="Auto,Auto,*" Margin="0,4,0,0">
+          <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+            <TextBlock Classes="muted" VerticalAlignment="Center" TextWrapping="Wrap"
+                       Text="Kullanıcılar silinmez, pasif yapılır: geçmiş randevularda adları görünmeye devam eder. Pasif kullanıcı giriş yapamaz." />
+            <Button x:Name="NewUserButton" Grid.Column="1" Classes="primary" Margin="16,0,0,0">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <mi:MaterialIcon Kind="AccountPlusOutline" Width="18" Height="18" />
+                <TextBlock Text="Yeni kullanıcı" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+          </Grid>
+          <Border x:Name="UserError" Grid.Row="1" Classes="pill alarm" IsVisible="False" HorizontalAlignment="Left" Margin="0,0,0,12">
+            <TextBlock x:Name="UserErrorText" TextWrapping="Wrap" />
+          </Border>
+          <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl x:Name="UserList">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="local:UserRow">
+                  <Border Classes="card listCard" Classes.inactive="{Binding !IsActive}">
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+                      <Border Classes="avatar" Width="40" Height="40" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Initials}" />
+                      </Border>
+                      <StackPanel Grid.Column="1" Margin="14,0" VerticalAlignment="Center" Spacing="1">
+                        <TextBlock Text="{Binding Name}" FontWeight="Medium" />
+                        <TextBlock Classes="muted" FontSize="13" Text="{Binding Detail}" />
+                      </StackPanel>
+                      <Border Grid.Column="2" Classes="pill small success" IsVisible="{Binding IsActive}" VerticalAlignment="Center">
+                        <TextBlock Text="Aktif" />
+                      </Border>
+                      <Border Grid.Column="2" Classes="pill small" IsVisible="{Binding !IsActive}" VerticalAlignment="Center">
+                        <TextBlock Text="Pasif" />
+                      </Border>
+                      <!-- Tıklama olayı SettingsPage.axaml.cs'de listenin kendisinde yakalanır (Tag = işlem adı). -->
+                      <Button Grid.Column="3" Classes="ghost" Tag="edit" Content="Düzenle" Margin="16,0,0,0" VerticalAlignment="Center" />
+                      <Button Grid.Column="4" Classes="ghost" Tag="toggle" Content="{Binding ToggleText}" VerticalAlignment="Center" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Grid>
+      </TabItem>
+
+      <!-- ================= PAKETLER VE ÜYELİKLER ================= -->
+      <TabItem Header="Paketler ve üyelikler">
+        <Grid ColumnDefinitions="*,16,*" Margin="0,4,0,0">
+          <Grid RowDefinitions="Auto,*">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+              <TextBlock Classes="h2" Text="Seans paketleri" VerticalAlignment="Center" />
+              <Button x:Name="NewPackageButton" Grid.Column="1" Classes="primary" Content="Yeni paket" />
+            </Grid>
+            <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+              <ItemsControl x:Name="PackageList" ItemTemplate="{StaticResource TemplateRowTemplate}" />
+            </ScrollViewer>
+          </Grid>
+          <Grid Grid.Column="2" RowDefinitions="Auto,*">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+              <TextBlock Classes="h2" Text="Aylık üyelikler" VerticalAlignment="Center" />
+              <Button x:Name="NewMembershipButton" Grid.Column="1" Classes="primary" Content="Yeni üyelik" />
+            </Grid>
+            <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+              <ItemsControl x:Name="MembershipList" ItemTemplate="{StaticResource TemplateRowTemplate}" />
+            </ScrollViewer>
+          </Grid>
+        </Grid>
+      </TabItem>
+    </TabControl>
+
+    <Border x:Name="DialogLayer" Classes="scrim" IsVisible="False">
+      <ContentControl x:Name="DialogHost" HorizontalAlignment="Center" VerticalAlignment="Center" />
+    </Border>
+  </Grid>
+
+</UserControl>

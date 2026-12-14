@@ -1,0 +1,47 @@
+<!--
+  HIZLI SATIŞ DİYALOĞU (paket veya üyelik).
+  Ürün kartlarından biri seçilir, ödeme yöntemi seçilir, toplam görünür, "Satışı tamamla".
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:WellnessStudio"
+             x:Class="WellnessStudio.SaleDialog">
+  <Border Classes="card dialog" Width="560">
+    <StackPanel Spacing="14">
+      <StackPanel Spacing="0">
+        <TextBlock x:Name="TitleText" Classes="h1" Text="Paket sat" />
+        <TextBlock x:Name="ClientNameText" Classes="muted" />
+      </StackPanel>
+      <ListBox x:Name="OptionList" Classes="options" MaxHeight="300" Padding="0,0,14,0">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="local:SaleOption">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="2">
+                <TextBlock Text="{Binding Name}" FontWeight="Medium" />
+                <TextBlock Classes="caption" LetterSpacing="0" Text="{Binding Detail}" TextWrapping="Wrap" />
+              </StackPanel>
+              <TextBlock Grid.Column="1" Classes="h2" Text="{Binding PriceText}" VerticalAlignment="Center" Margin="12,0,0,0" />
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <TextBlock x:Name="NoOptionsText" Classes="muted" IsVisible="False" Text="Satışa açık ürün bulunamadı." />
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="Ödeme yöntemi" />
+        <ListBox x:Name="PaymentList" Classes="chips">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+        </ListBox>
+      </StackPanel>
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Classes="muted" Text="Toplam" VerticalAlignment="Center" />
+        <TextBlock x:Name="TotalText" Grid.Column="1" Classes="h1" Foreground="{DynamicResource AccentSoftBrush}" Text="–" />
+      </Grid>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button x:Name="CancelButton" Classes="ghost" Content="Vazgeç" IsCancel="True" />
+        <Button x:Name="ConfirmButton" Classes="primary" Content="Satışı tamamla" IsDefault="True" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

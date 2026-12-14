@@ -1,0 +1,45 @@
+<!--
+  KULLANICI FORMU (yeni / düzenle). Ayarlar sayfasının üstünde, perdenin ortasında açılır.
+  Düzenlemede şifre alanları boş bırakılırsa şifre değişmez; doldurulursa yeni şifre olur (şifre sıfırlama).
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="WellnessStudio.UserDialog">
+  <Border Classes="card dialog" Width="520">
+    <StackPanel Spacing="14">
+      <TextBlock x:Name="TitleText" Classes="h1" Text="Yeni kullanıcı" />
+      <Grid ColumnDefinitions="*,14,*" RowDefinitions="Auto,Auto,Auto">
+        <StackPanel Grid.ColumnSpan="3">
+          <TextBlock Classes="label" Text="Ad soyad" />
+          <TextBox x:Name="NameBox" />
+        </StackPanel>
+        <StackPanel Grid.Row="1" Margin="0,12,0,0">
+          <TextBlock Classes="label" Text="Kullanıcı adı" />
+          <TextBox x:Name="UsernameBox" PlaceholderText="ör. deniz.arslan" />
+        </StackPanel>
+        <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,12,0,0">
+          <TextBlock Classes="label" Text="Rol" />
+          <ComboBox x:Name="RoleBox" HorizontalAlignment="Stretch" />
+        </StackPanel>
+        <StackPanel Grid.Row="2" Margin="0,12,0,0">
+          <TextBlock x:Name="PasswordLabel" Classes="label" Text="Şifre" />
+          <TextBox x:Name="PasswordBox" PasswordChar="●" />
+        </StackPanel>
+        <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,12,0,0">
+          <TextBlock Classes="label" Text="Şifre (tekrar)" />
+          <TextBox x:Name="AgainBox" PasswordChar="●" />
+        </StackPanel>
+      </Grid>
+      <TextBlock x:Name="HintText" Classes="caption" LetterSpacing="0" TextWrapping="Wrap"
+                 Text="Şifre en az 6 karakter olmalı. Şifreyi kullanıcıya kendiniz iletin: uygulamada şifreler görünmez, sadece özetleri (hash) saklanır." />
+      <Border x:Name="ErrorBox" Classes="pill alarm" IsVisible="False" HorizontalAlignment="Stretch"
+              CornerRadius="{StaticResource ButtonCornerRadius}" Padding="14,10">
+        <TextBlock x:Name="ErrorText" TextWrapping="Wrap" FontWeight="Normal" />
+      </Border>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button x:Name="CancelButton" Classes="ghost" Content="Vazgeç" IsCancel="True" />
+        <Button x:Name="SaveButton" Classes="primary" Content="Kaydet" IsDefault="True" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

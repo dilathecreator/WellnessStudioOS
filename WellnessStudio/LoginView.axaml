@@ -1,0 +1,66 @@
+<!--
+  GİRİŞ EKRANI
+  Ortada yarı saydam cam kart; arkada pencerenin hareketli aurora zemini.
+  Sağ üstte tema düğmesi (koyu ↔ açık). Enter tuşu = Giriş yap (IsDefault="True").
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mi="using:Material.Icons.Avalonia"
+             x:Class="WellnessStudio.LoginView">
+  <Grid>
+    <Button x:Name="ThemeButton" Classes="round" HorizontalAlignment="Right" VerticalAlignment="Top"
+            Margin="0,24,28,0" ToolTip.Tip="Temayı değiştir (koyu / açık)">
+      <mi:MaterialIcon x:Name="ThemeIcon" Kind="WeatherSunny" Width="18" Height="18" />
+    </Button>
+
+    <Border Classes="card glass" Width="420" Padding="40,40" CornerRadius="{StaticResource PanelCornerRadius}"
+            HorizontalAlignment="Center" VerticalAlignment="Center">
+      <StackPanel Spacing="16">
+        <!-- Logo: nefes alan hale + leylak kare -->
+        <Grid Width="56" Height="56" HorizontalAlignment="Center" Margin="0,0,0,4">
+          <Ellipse Classes="breathe" Fill="{DynamicResource AccentHaloBrush}" Width="110" Height="110" Margin="-27" />
+          <Border Classes="logoMark" Width="56" Height="56" CornerRadius="18">
+            <mi:MaterialIcon Kind="SpaOutline" Width="28" Height="28" />
+          </Border>
+        </Grid>
+
+        <StackPanel Spacing="0" HorizontalAlignment="Center">
+          <TextBlock Classes="display" Text="Wellness Studio OS" HorizontalAlignment="Center" />
+          <TextBlock Classes="caption" Text="Wellness stüdyo yönetimi" HorizontalAlignment="Center" LetterSpacing="0.6" />
+        </StackPanel>
+
+        <StackPanel Spacing="2" Margin="0,12,0,2">
+          <TextBlock Classes="h2" Text="Hoş geldiniz, Dila" />
+          <TextBlock Classes="muted" Text="Devam etmek için personel hesabınla giriş yap." TextWrapping="Wrap" />
+        </StackPanel>
+
+        <TextBox x:Name="UsernameBox" PlaceholderText="Kullanıcı adı">
+          <TextBox.InnerLeftContent>
+            <mi:MaterialIcon Kind="AccountOutline" Width="18" Height="18" Margin="12,0,0,0"
+                             Foreground="{DynamicResource TextSecondaryBrush}" />
+          </TextBox.InnerLeftContent>
+        </TextBox>
+        <TextBox x:Name="PasswordBox" PasswordChar="•" PlaceholderText="Şifre">
+          <TextBox.InnerLeftContent>
+            <mi:MaterialIcon Kind="LockOutline" Width="18" Height="18" Margin="12,0,0,0"
+                             Foreground="{DynamicResource TextSecondaryBrush}" />
+          </TextBox.InnerLeftContent>
+        </TextBox>
+
+        <!-- Hata mesajı: başta gizli, hata olunca görünür -->
+        <Border x:Name="ErrorBox" Classes="pill alarm" IsVisible="False" HorizontalAlignment="Stretch"
+                CornerRadius="{StaticResource ButtonCornerRadius}" Padding="12,8">
+          <TextBlock x:Name="ErrorText" TextWrapping="Wrap" FontWeight="Normal" />
+        </Border>
+
+        <Button x:Name="SignInButton" Classes="primary" Content="Giriş yap"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                Padding="0,13" Margin="0,4,0,0" IsDefault="True" />
+      </StackPanel>
+    </Border>
+
+    <TextBlock Classes="caption" LetterSpacing="0.4" Margin="0,0,0,24"
+               HorizontalAlignment="Center" VerticalAlignment="Bottom"
+               Text="Demo hesaplar: admin / admin123 · resepsiyon / resepsiyon123 · terapist / terapist123" />
+  </Grid>
+</UserControl>

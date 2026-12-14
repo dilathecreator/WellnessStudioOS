@@ -1,0 +1,84 @@
+<!--
+  KİOSK SAYFASI (yönetici ve resepsiyon). Kiosk penceresini başlatır ve bugün kiosktan yapılan girişleri listeler.
+  Kiosk açıkken bu pencere kullanılamaz; kiosktan sadece yönetici PIN'iyle çıkılır.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:WellnessStudio"
+             xmlns:mi="using:Material.Icons.Avalonia"
+             x:Class="WellnessStudio.KioskPage">
+  <Grid ColumnDefinitions="*,24,*">
+
+    <!-- Sol: kiosku başlat -->
+    <Border Classes="card" Padding="36">
+      <StackPanel Spacing="18" VerticalAlignment="Center" MaxWidth="460">
+        <Grid Width="72" Height="72" HorizontalAlignment="Left" Margin="0,0,0,6">
+          <Ellipse Classes="breathe" Fill="{DynamicResource AccentHaloBrush}" Width="140" Height="140" Margin="-34" />
+          <Border Classes="logoMark" Width="72" Height="72" CornerRadius="24">
+            <mi:MaterialIcon Kind="TabletCellphone" Width="32" Height="32" />
+          </Border>
+        </Grid>
+        <TextBlock Classes="h1" Text="Danışan kiosku" />
+        <TextBlock Classes="muted" TextWrapping="Wrap"
+                   Text="Stüdyo girişindeki ekranda danışanlar telefon numaralarıyla randevularına kendileri giriş yapar ve biten seanslarını puanlar." />
+        <StackPanel Spacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <mi:MaterialIcon Kind="CheckCircleOutline" Classes="check" />
+            <TextBlock Text="Giriş, randevudan 60 dakika önce açılır." VerticalAlignment="Center" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <mi:MaterialIcon Kind="CheckCircleOutline" Classes="check" />
+            <TextBlock Text="Telefon ve sağlık bilgisi ekranda gösterilmez." VerticalAlignment="Center" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <mi:MaterialIcon Kind="CheckCircleOutline" Classes="check" />
+            <TextBlock Text="45 saniye dokunulmazsa ana ekrana döner." VerticalAlignment="Center" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <mi:MaterialIcon Kind="LockOutline" Width="20" Height="20" Foreground="{DynamicResource AccentBrush}" />
+            <TextBlock Text="Çıkış için yönetici PIN'i gerekir (sol alttaki kilit)." VerticalAlignment="Center" />
+          </StackPanel>
+        </StackPanel>
+        <Button x:Name="StartButton" Classes="primary" Content="Kiosk modunu başlat" HorizontalAlignment="Left" Margin="0,8,0,0" />
+      </StackPanel>
+    </Border>
+
+    <!-- Sağ: bugün kiosktan girişler -->
+    <Border Grid.Column="2" Classes="card" Padding="28,24">
+      <Grid RowDefinitions="Auto,*">
+        <StackPanel Spacing="2" Margin="0,0,0,14">
+          <TextBlock Classes="caption" Text="BUGÜN KİOSKTAN GİRİŞ" />
+          <TextBlock x:Name="CountText" Classes="statValue" Text="0" />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1">
+          <StackPanel>
+            <ItemsControl x:Name="CheckInList">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="local:AppointmentRow">
+                  <Grid ColumnDefinitions="64,*,Auto" Margin="0,0,0,14">
+                    <TextBlock Classes="h2" FontSize="20" Text="{Binding CheckedInText}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Spacing="1">
+                      <TextBlock FontWeight="Medium" Text="{Binding ClientName}" />
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <mi:MaterialIcon Kind="{Binding Icon}" Foreground="{Binding ServiceBrush}" Width="14" Height="14" />
+                        <TextBlock Classes="muted" FontSize="13">
+                          <Run Text="{Binding ServiceText}" />
+                          <Run Text=" · randevu " />
+                          <Run Text="{Binding StartText}" />
+                        </TextBlock>
+                      </StackPanel>
+                    </StackPanel>
+                    <Border Grid.Column="2" Classes="pill warning small" VerticalAlignment="Center" IsVisible="{Binding HasStartError}">
+                      <TextBlock Text="Resepsiyona" />
+                    </Border>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock x:Name="EmptyText" Classes="muted" Text="Bugün kiosktan henüz giriş yapılmadı." TextWrapping="Wrap" />
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

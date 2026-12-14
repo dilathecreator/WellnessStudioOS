@@ -1,0 +1,57 @@
+<!--
+  CİHAZLAR. Üstte anlık özet (kaç cihaz seansta, sırada, boş, bakımda) ve saat; altında her cihaz için bir kart.
+  Kartlar her saniye yenilenir (DevicesPage.axaml.cs → DispatcherTimer): geri sayım canlı akar.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="WellnessStudio.DevicesPage">
+  <Grid>
+    <Grid RowDefinitions="Auto,Auto,*">
+      <Grid ColumnDefinitions="*,*,*,*,*" Margin="0,0,0,12">
+        <Border Classes="card stat" Padding="18,12">
+          <StackPanel>
+            <TextBlock Classes="caption" Text="SEANSTA" />
+            <TextBlock x:Name="InSessionText" Classes="statValue" Text="0" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Classes="card stat" Padding="18,12">
+          <StackPanel>
+            <TextBlock Classes="caption" Text="SIRADA" />
+            <TextBlock x:Name="WaitingText" Classes="statValue" Text="0" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Classes="card stat" Padding="18,12">
+          <StackPanel>
+            <TextBlock Classes="caption" Text="BOŞ" />
+            <TextBlock x:Name="ReadyText" Classes="statValue" Text="0" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="3" Classes="card stat" Padding="18,12">
+          <StackPanel>
+            <TextBlock Classes="caption" Text="BAKIMDA" />
+            <TextBlock x:Name="MaintenanceText" Classes="statValue" Text="0" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="4" Classes="card stat" Padding="18,12">
+          <StackPanel>
+            <TextBlock Classes="caption" Text="ŞU AN" />
+            <TextBlock x:Name="ClockText" Classes="statValue" FontFeatures="+lnum,+tnum" Text="00:00:00" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- İşlem reddedilirse (ör. iki kişi aynı anda bastı) sebebi burada görünür. -->
+      <Border x:Name="ErrorBox" Grid.Row="1" Classes="pill alarm" IsVisible="False" HorizontalAlignment="Left" Margin="0,0,0,12">
+        <TextBlock x:Name="ErrorText" />
+      </Border>
+
+      <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Disabled">
+        <UniformGrid x:Name="Cards" Columns="3" />
+      </ScrollViewer>
+    </Grid>
+
+    <Border x:Name="DialogLayer" Classes="scrim" IsVisible="False">
+      <ContentControl x:Name="DialogHost" HorizontalAlignment="Center" VerticalAlignment="Center" />
+    </Border>
+  </Grid>
+</UserControl>

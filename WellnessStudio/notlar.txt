@@ -1,0 +1,68 @@
+--Wellness Studio OS notlar--
+
+*PROJE YAPISI*
+FilmBul'daki gibi düz (flat) yapı: tüm .cs ve .axaml dosyaları aynı klasörde.
+Her ekran = bir .axaml (görünüm) + bir .axaml.cs (code-behind).
+x:Name: axaml'daki kontrole isim verir, code-behind'da o isimle kullanırız.
+Click += : butona tıklanınca çalışacak metodu bağlar.
+event Action<T>: bir ekranın diğerine "şu oldu" diye haber vermesi (örn. LoginView -> SignedIn,
+  diyaloglarda Closed: kaydedildi mi, vazgeçildi mi).
+Listelerdeki butonlar: ItemsControl.AddHandler(Button.ClickEvent, ...) ile tek yerden yakalanır;
+  hangi buton olduğu Tag'den, hangi satır olduğu DataContext'ten anlaşılır.
+Diyaloglar ayrı pencere değil: sayfanın üstüne yarı saydam katman (DialogLayer) + içerik (DialogHost).
+
+*VERİ NEREDE TUTULUYOR?*
+MovieStore mantığı -> StudioStore.
+Kaydetmek --> serialize + dosyaya yaz (önce .tmp dosyasına yaz, sonra asıl dosyanın üstüne taşı)
+Açılışta geri getirmek --> dosyayı oku + deserialize
+Dosya yoksa --> demo veriyi oluştur ve kaydet.
+Dosya bozuksa --> .bozuk uzantısıyla kenara al, demo veriyle devam et.
+Konum: LocalApplicationData/WellnessStudioOS/studio.json
+  (Mac: ~/Library/Application Support/WellnessStudioOS/studio.json)
+  Demo veriyi baştan üretmek için uygulama kapalıyken bu dosyayı silmek yeterli.
+WELLNESS_DATA_PATH ortam değişkeni verilirse o dosya kullanılır (testlerde işe yarıyor).
+
+*KURALLAR NEREDE?*
+Kural sınıfları ekran bilmez; "şimdi / bugün" parametre olarak gelir, bu yüzden test edilebilir.
+PackageRules: paket/üyelik geçerli mi, bitmek üzere mi, seans hakkı var mı.
+  Önce üyelik (günlük limit), yoksa son kullanma tarihi en yakın paket.
+ClientRules: telefon normalleştirme (05XXXXXXXXX), form doğrulama, aynı telefon kontrolü.
+SalesRules: paket / üyelik satışı + ödeme kaydı.
+AppointmentRules: randevu doğrulama (çakışma, cihaz-hizmet uyumu, seans hakkı, onam), giriş / tamamlama / iptal.
+  Sauna randevusu eşli soğuk küveti de dolu sayar.
+DeviceRules: cihaz durumu (boşta, seansta, bakımda), seans geri sayımı, bakım zamanı.
+KioskRules: danışanın telefonla kendi girişi, his puanı.
+DashboardRules: ana sayfa hesapları (gelir, doluluk, memnuniyet, dikkat gerektirenler).
+SettingsRules: stüdyo ayarları, kiosk PIN'i, kullanıcılar, paket / üyelik şablonları.
+  Kendini pasif yapamazsın, son aktif yönetici korunur, açık randevusu olan terapist pasif yapılamaz.
+  Kullanıcılar silinmez, pasif yapılır (geçmiş randevularda adı görünmeye devam eder).
+  Şablon değişince daha önce satılmış paketler değişmez (satışta bilgiler kopyalanır).
+Session: giriş yapma ve role göre menü.
+
+*ROLLER*
+Yönetici (admin / admin123): her şey (ana sayfa ve ayarlar sadece yöneticide)
+Resepsiyon (resepsiyon / resepsiyon123): danışanlar, satış, takvim, kiosk
+Terapist (terapist / terapist123): bugünüm, takvim, cihazlar
+Kiosktan çıkış PIN'i: 1234 (Ayarlar > Stüdyo'dan değiştirilebilir)
+
+*TASARIM*
+Renkler Colors.axaml'da (koyu + açık tema), stiller Styles.axaml'da.
+Başlık fontu: Cormorant Garamond (serif, ince ve zarif)
+Metin fontu: Jost Light (ince, sade)
++lnum: Cormorant'ta rakamları düz hizalı yapar (fiyat ve tarihler düzgün görünsün diye).
+DynamicResource: tema değişince renk otomatik güncellenir.
+En küçük pencere boyutu 1100 x 700; sayfalar bu boyutta da taşmadan görünür.
+
+*SAĞLIK İFADELERİ*
+Uygulamada "tedavi eder, iyileştirir" gibi iddia yok. Sadece "his puanı", "seans", "hedef".
+
+*TESTLER*
+WellnessStudio.Tests klasöründe. Terminalde proje klasöründeyken: dotnet test
+
+--dışarıdan eklenen paketler--
+Derste kullandıklarımız dışında şunları dışarıdan ekledik (WellnessStudio.csproj'da da işaretli):
+LiveChartsCore.SkiaSharpView.Avalonia: danışan kartındaki aylık seans ve his puanı grafikleri,
+  ana sayfadaki gelir, memnuniyet ve hizmet dağılımı grafikleri.
+Material.Icons.Avalonia: menü, buton ve kartlardaki ikonlar.
+BCrypt.Net-Next: şifreleri ve kiosk PIN'ini düz metin değil, hash olarak saklamak için.
+xUnit (WellnessStudio.Tests projesi): kuralları otomatik test etmek için.

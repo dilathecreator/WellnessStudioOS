@@ -1,0 +1,27 @@
+<!--
+  TUŞ TAKIMI (kiosk). Telefon numarası ve çıkış PIN'i için aynı kontrol kullanılır.
+  Tuşlar Tag ile ayırt edilir: "0"–"9", "back" (sil), "ok" (devam). Basılan tuş KeyPressed olayıyla bildirilir.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mi="using:Material.Icons.Avalonia"
+             x:Class="WellnessStudio.Keypad">
+  <UniformGrid x:Name="Keys" Columns="3" HorizontalAlignment="Center">
+    <Button Classes="key" Tag="1" Content="1" />
+    <Button Classes="key" Tag="2" Content="2" />
+    <Button Classes="key" Tag="3" Content="3" />
+    <Button Classes="key" Tag="4" Content="4" />
+    <Button Classes="key" Tag="5" Content="5" />
+    <Button Classes="key" Tag="6" Content="6" />
+    <Button Classes="key" Tag="7" Content="7" />
+    <Button Classes="key" Tag="8" Content="8" />
+    <Button Classes="key" Tag="9" Content="9" />
+    <Button Classes="key soft" Tag="back" ToolTip.Tip="Sil">
+      <mi:MaterialIcon Kind="BackspaceOutline" Width="26" Height="26" />
+    </Button>
+    <Button Classes="key" Tag="0" Content="0" />
+    <Button x:Name="OkButton" Classes="key ok" Tag="ok" ToolTip.Tip="Devam">
+      <mi:MaterialIcon Kind="ArrowRight" Width="28" Height="28" />
+    </Button>
+  </UniformGrid>
+</UserControl>

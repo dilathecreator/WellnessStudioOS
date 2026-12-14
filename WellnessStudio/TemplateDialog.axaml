@@ -1,0 +1,62 @@
+<!--
+  PAKET / ÜYELİK ŞABLONU FORMU (yeni / düzenle). İki hali var: paket (hizmet, seans, fiyat, geçerlilik)
+  veya üyelik (kapsadığı hizmetler, aylık fiyat, günlük limit). Hangisi olduğu açılırken verilir.
+  Şablon değişince daha önce satılmış paketler / üyelikler değişmez.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="WellnessStudio.TemplateDialog">
+  <Border Classes="card dialog" Width="520">
+    <StackPanel Spacing="14">
+      <TextBlock x:Name="TitleText" Classes="h1" Text="Yeni paket" />
+      <StackPanel>
+        <TextBlock Classes="label" Text="Ad (satış listesinde ve danışan kartında görünür)" />
+        <TextBox x:Name="NameBox" />
+      </StackPanel>
+
+      <!-- Paket -->
+      <Grid x:Name="PackagePanel" ColumnDefinitions="*,14,*" RowDefinitions="Auto,Auto">
+        <StackPanel Grid.ColumnSpan="3">
+          <TextBlock Classes="label" Text="Hizmet" />
+          <ComboBox x:Name="ServiceBox" HorizontalAlignment="Stretch" />
+        </StackPanel>
+        <StackPanel Grid.Row="1" Margin="0,12,0,0">
+          <TextBlock Classes="label" Text="Seans sayısı" />
+          <TextBox x:Name="SessionsBox" />
+        </StackPanel>
+        <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,12,0,0">
+          <TextBlock Classes="label" Text="Geçerlilik (gün)" />
+          <TextBox x:Name="DaysBox" />
+        </StackPanel>
+      </Grid>
+
+      <!-- Üyelik -->
+      <StackPanel x:Name="MembershipPanel" Spacing="12" IsVisible="False">
+        <StackPanel>
+          <TextBlock Classes="label" Text="Kapsadığı hizmetler" />
+          <WrapPanel x:Name="ServiceChecks" />
+        </StackPanel>
+        <StackPanel>
+          <TextBlock Classes="label" Text="Günlük seans limiti (sınırsız için boş bırakın)" />
+          <TextBox x:Name="LimitBox" Width="160" HorizontalAlignment="Left" />
+        </StackPanel>
+      </StackPanel>
+
+      <StackPanel>
+        <TextBlock x:Name="PriceLabel" Classes="label" Text="Fiyat (₺)" />
+        <TextBox x:Name="PriceBox" Width="220" HorizontalAlignment="Left" />
+      </StackPanel>
+
+      <TextBlock Classes="caption" LetterSpacing="0" TextWrapping="Wrap"
+                 Text="Değişiklik sadece bundan sonraki satışlara uygulanır; daha önce satılmış paket ve üyelikler değişmez." />
+      <Border x:Name="ErrorBox" Classes="pill alarm" IsVisible="False" HorizontalAlignment="Stretch"
+              CornerRadius="{StaticResource ButtonCornerRadius}" Padding="14,10">
+        <TextBlock x:Name="ErrorText" TextWrapping="Wrap" FontWeight="Normal" />
+      </Border>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button x:Name="CancelButton" Classes="ghost" Content="Vazgeç" IsCancel="True" />
+        <Button x:Name="SaveButton" Classes="primary" Content="Kaydet" IsDefault="True" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

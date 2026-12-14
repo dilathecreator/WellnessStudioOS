@@ -1,0 +1,108 @@
+<!--
+  DANIŞANLAR SAYFASI
+  Sol: arama kutusu + "Yeni" + filtre çipleri + danışan listesi.
+  Sağ: seçili danışanın kartı (ClientCard). Seçim yoksa "Danışan seçin" ekranı.
+  En üst katman: diyalog açıkken yarı saydam perde + ortada diyalog.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:WellnessStudio"
+             xmlns:mi="using:Material.Icons.Avalonia"
+             x:Class="WellnessStudio.ClientsPage">
+  <Grid>
+    <Grid ColumnDefinitions="360,24,*">
+
+      <!-- ================= SOL: LİSTE ================= -->
+      <Grid Grid.Column="0" RowDefinitions="Auto,Auto,*">
+        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+          <TextBox x:Name="SearchBox" PlaceholderText="Ad veya telefon ile ara">
+            <TextBox.InnerLeftContent>
+              <mi:MaterialIcon Kind="Magnify" Width="18" Height="18" Margin="12,0,0,0"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+            </TextBox.InnerLeftContent>
+          </TextBox>
+          <Button x:Name="NewButton" Grid.Column="1" Classes="primary" Margin="10,0,0,0" ToolTip.Tip="Yeni danışan ekle">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <mi:MaterialIcon Kind="AccountPlusOutline" Width="18" Height="18" />
+              <TextBlock Text="Yeni" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </Grid>
+
+        <!-- Filtre çipleri: yatay sarılan (WrapPanel) bir ListBox. Metin FilterOption.ToString()'ten gelir. -->
+        <ListBox x:Name="FilterList" Grid.Row="1" Classes="chips" Margin="0,0,0,12">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+        </ListBox>
+
+        <Border Grid.Row="2" Classes="card" Padding="6">
+          <Grid>
+            <ListBox x:Name="ClientList" Classes="rows">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="local:ClientRow">
+                  <Grid ColumnDefinitions="Auto,*">
+                    <Border Classes="avatar" Width="38" Height="38">
+                      <TextBlock Text="{Binding Initials}" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="2">
+                      <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="{Binding FullName}" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Grid.Column="1" Classes="caption" LetterSpacing="0" Text="{Binding PhoneText}" />
+                      </Grid>
+                      <TextBlock Classes="caption" LetterSpacing="0" Text="{Binding LastVisitText}" />
+                      <!-- Rozetler: sadece ilgili durum varsa görünür -->
+                      <WrapPanel Margin="0,3,0,0">
+                        <Border Classes="pill alarm small" IsVisible="{Binding MissingConsent}">
+                          <TextBlock Text="Onam eksik" />
+                        </Border>
+                        <Border Classes="pill warning small" IsVisible="{Binding HasWarning}">
+                          <TextBlock Text="Sağlık uyarısı" />
+                        </Border>
+                        <Border Classes="pill warning small" IsVisible="{Binding EndingSoon}">
+                          <TextBlock Text="Bitmek üzere" />
+                        </Border>
+                        <Border Classes="pill success small" IsVisible="{Binding HasMembership}">
+                          <TextBlock Text="Üye" />
+                        </Border>
+                        <Border Classes="pill small" IsVisible="{Binding NoEntitlement}">
+                          <TextBlock Text="Paket yok" />
+                        </Border>
+                      </WrapPanel>
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock x:Name="NoResultsText" Classes="muted" IsVisible="False" Margin="16"
+                       HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"
+                       Text="Aramaya uyan danışan bulunamadı. Filtreyi veya arama metnini değiştirin." />
+          </Grid>
+        </Border>
+      </Grid>
+
+      <!-- ================= SAĞ: DANIŞAN KARTI ================= -->
+      <local:ClientCard x:Name="Card" Grid.Column="2" IsVisible="False" />
+
+      <!-- Seçim yokken -->
+      <Border x:Name="EmptyState" Grid.Column="2" Classes="card">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" MaxWidth="380">
+          <Grid Width="64" Height="64" HorizontalAlignment="Center" Margin="0,0,0,8">
+            <Ellipse Classes="breathe" Fill="{DynamicResource AccentHaloBrush}" Width="124" Height="124" Margin="-30" />
+            <Border Classes="logoMark" Width="64" Height="64" CornerRadius="22">
+              <mi:MaterialIcon Kind="AccountHeartOutline" Width="30" Height="30" />
+            </Border>
+          </Grid>
+          <TextBlock Classes="h1" Text="Danışan seçin" HorizontalAlignment="Center" />
+          <TextBlock Classes="muted" TextWrapping="Wrap" TextAlignment="Center"
+                     Text="Kartını görmek için soldaki listeden bir danışan seçin ya da yeni danışan ekleyin." />
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- ================= DİYALOG KATMANI ================= -->
+    <Border x:Name="DialogLayer" Classes="scrim" IsVisible="False">
+      <ContentControl x:Name="DialogHost" HorizontalAlignment="Center" VerticalAlignment="Center" />
+    </Border>
+  </Grid>
+</UserControl>

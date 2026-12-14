@@ -1,0 +1,316 @@
+<!--
+  DANIŞAN KARTI (Danışanlar sayfasının sağ paneli)
+  Üstte: avatar, ad, iletişim, onam rozeti, "Düzenle" butonu.
+  Altta dört sekme: Genel · Sağlık uyarıları · Paketler ve üyelikler · Hedefler ve ilerleme.
+  Tüm alanları ClientCard.axaml.cs içindeki Show(client) metodu doldurur.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:WellnessStudio"
+             xmlns:mi="using:Material.Icons.Avalonia"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             x:Class="WellnessStudio.ClientCard">
+  <Grid RowDefinitions="Auto,*">
+
+    <!-- ================= BAŞLIK ================= -->
+    <Border Classes="card" Margin="0,0,0,16">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <Border Classes="avatar large" Width="60" Height="60">
+          <TextBlock x:Name="InitialsText" />
+        </Border>
+        <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center" Spacing="3">
+          <TextBlock x:Name="NameText" Classes="h2" FontSize="26" />
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <mi:MaterialIcon Kind="PhoneOutline" Width="16" Height="16" Foreground="{DynamicResource TextSecondaryBrush}" />
+              <TextBlock x:Name="HeaderPhoneText" Classes="muted" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <mi:MaterialIcon Kind="EmailOutline" Width="16" Height="16" Foreground="{DynamicResource TextSecondaryBrush}" />
+              <TextBlock x:Name="HeaderEmailText" Classes="muted" />
+            </StackPanel>
+          </StackPanel>
+          <WrapPanel Margin="0,4,0,0">
+            <Border x:Name="ConsentOkBadge" Classes="pill success">
+              <TextBlock Text="Onam tamam" />
+            </Border>
+            <Border x:Name="ConsentMissingBadge" Classes="pill alarm">
+              <TextBlock Text="Onam eksik" />
+            </Border>
+            <Border x:Name="BlockingBadge" Classes="pill warning">
+              <TextBlock Text="Hizmet kısıtı var" />
+            </Border>
+          </WrapPanel>
+        </StackPanel>
+        <Button x:Name="EditButton" Grid.Column="2" Classes="ghost" VerticalAlignment="Top">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <mi:MaterialIcon Kind="PencilOutline" Width="16" Height="16" />
+            <TextBlock Text="Düzenle" />
+          </StackPanel>
+        </Button>
+      </Grid>
+    </Border>
+
+    <!-- ================= SEKMELER ================= -->
+    <TabControl Grid.Row="1">
+
+      <!-- ===== 1) GENEL ===== -->
+      <TabItem Header="Genel">
+        <ScrollViewer>
+          <StackPanel Spacing="16" Margin="0,12,0,0">
+            <UniformGrid Columns="4">
+              <Border Classes="card stat">
+                <StackPanel>
+                  <TextBlock Classes="caption" Text="TOPLAM SEANS" />
+                  <TextBlock x:Name="TotalSessionsText" Classes="statValue" />
+                </StackPanel>
+              </Border>
+              <Border Classes="card stat">
+                <StackPanel>
+                  <TextBlock Classes="caption" Text="SON ZİYARET" />
+                  <TextBlock x:Name="LastVisitText" Classes="statValue" />
+                </StackPanel>
+              </Border>
+              <Border Classes="card stat">
+                <StackPanel>
+                  <TextBlock Classes="caption" Text="ORT. HİS PUANI" />
+                  <TextBlock x:Name="AverageScoreText" Classes="statValue" />
+                </StackPanel>
+              </Border>
+              <Border Classes="card stat">
+                <StackPanel>
+                  <TextBlock Classes="caption" Text="EN ÇOK TERCİH" />
+                  <TextBlock x:Name="FavoriteText" Classes="statValue" FontSize="21" Margin="0,7,0,0" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+              </Border>
+            </UniformGrid>
+
+            <Grid ColumnDefinitions="*,16,*">
+              <Border Classes="card">
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Classes="form">
+                  <TextBlock Grid.ColumnSpan="2" Classes="h2" Margin="0,0,0,12" Text="Kişisel bilgiler" />
+                  <TextBlock Grid.Row="1" Classes="label" Text="Telefon" />
+                  <TextBlock x:Name="PhoneText" Grid.Row="1" Grid.Column="1" />
+                  <TextBlock Grid.Row="2" Classes="label" Text="E-posta" />
+                  <TextBlock x:Name="EmailText" Grid.Row="2" Grid.Column="1" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Row="3" Classes="label" Text="Doğum tarihi" />
+                  <TextBlock x:Name="BirthText" Grid.Row="3" Grid.Column="1" />
+                  <TextBlock Grid.Row="4" Classes="label" Text="Kayıt tarihi" />
+                  <TextBlock x:Name="MemberSinceText" Grid.Row="4" Grid.Column="1" />
+                </Grid>
+              </Border>
+
+              <Border Grid.Column="2" Classes="card">
+                <StackPanel Spacing="10">
+                  <TextBlock Classes="h2" Text="Onam durumu" />
+                  <StackPanel Orientation="Horizontal" Spacing="10">
+                    <mi:MaterialIcon x:Name="KvkkIcon" Kind="CheckCircle" Width="20" Height="20" />
+                    <TextBlock Text="KVKK aydınlatma metni onaylandı" VerticalAlignment="Center" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="10">
+                    <mi:MaterialIcon x:Name="RiskIcon" Kind="CheckCircle" Width="20" Height="20" />
+                    <TextBlock Text="Risk ve sorumluluk formu imzalandı" VerticalAlignment="Center" />
+                  </StackPanel>
+                  <TextBlock x:Name="ConsentText" Classes="muted" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <Border Classes="card">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="h2" Text="Notlar" />
+                <TextBlock x:Name="NotesText" Classes="muted" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- ===== 2) SAĞLIK UYARILARI ===== -->
+      <TabItem Header="Sağlık uyarıları">
+        <Grid RowDefinitions="Auto,*,Auto" Margin="0,12,0,0">
+          <TextBlock Classes="muted" TextWrapping="Wrap" Margin="0,0,0,12"
+                     Text="Bu bilgiler danışanın beyanına dayanan kayıtlardır. Seans başlarken terapiste büyük pencerede gösterilir; kısıtlı hizmet için seans başlatılamaz." />
+
+          <ScrollViewer Grid.Row="1">
+            <ItemsControl x:Name="WarningList">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="local:WarningRow">
+                  <Border Classes="card listCard" Classes.blocking="{Binding IsBlocking}">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                      <mi:MaterialIcon Kind="AlertOutline" Width="22" Height="22" VerticalAlignment="Top"
+                                       Foreground="{DynamicResource WarningBrush}" />
+                      <StackPanel Grid.Column="1" Margin="12,0" Spacing="3">
+                        <TextBlock Text="{Binding Description}" FontWeight="Medium" TextWrapping="Wrap" />
+                        <TextBlock Classes="muted" Text="{Binding BlockedText}" TextWrapping="Wrap" />
+                        <TextBlock Classes="caption" LetterSpacing="0" Text="{Binding CreatedText}" />
+                      </StackPanel>
+                      <!-- Tıklama olayı ClientCard.axaml.cs'de listenin kendisinde yakalanır (Tag = işlem adı). -->
+                      <Button Grid.Column="2" Classes="ghost icon" VerticalAlignment="Top" Tag="delete" ToolTip.Tip="Sil">
+                        <mi:MaterialIcon Kind="TrashCanOutline" Width="18" Height="18" />
+                      </Button>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+
+          <Border Grid.Row="2" Classes="card" Margin="0,12,0,0">
+            <StackPanel Spacing="10">
+              <TextBlock Classes="h2" Text="Yeni uyarı" />
+              <TextBox x:Name="WarningBox" PlaceholderText="Örn: Yüksek tansiyon beyanı" />
+              <TextBlock Classes="caption" LetterSpacing="0"
+                         Text="Bu uyarı nedeniyle verilmeyecek hizmetler (boş bırakılırsa sadece bilgi amaçlıdır):" />
+              <WrapPanel>
+                <CheckBox x:Name="BlockRedLight" Content="Red Light" Margin="0,0,18,0" />
+                <CheckBox x:Name="BlockSauna" Content="Sauna + Soğuk Küvet" Margin="0,0,18,0" />
+                <CheckBox x:Name="BlockHydrogen" Content="Hidrojen Su" Margin="0,0,18,0" />
+                <CheckBox x:Name="BlockBreath" Content="Nefes / HRV" Margin="0,0,18,0" />
+              </WrapPanel>
+              <Button x:Name="AddWarningButton" Classes="primary" HorizontalAlignment="Right" Content="Uyarıyı ekle" />
+            </StackPanel>
+          </Border>
+        </Grid>
+      </TabItem>
+
+      <!-- ===== 3) PAKETLER VE ÜYELİKLER ===== -->
+      <TabItem Header="Paketler ve üyelikler">
+        <ScrollViewer>
+          <StackPanel Spacing="12" Margin="0,12,0,0">
+            <StackPanel x:Name="SellButtons" Orientation="Horizontal" Spacing="10">
+              <Button x:Name="SellPackageButton" Classes="primary">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <mi:MaterialIcon Kind="PackageVariantPlus" Width="18" Height="18" />
+                  <TextBlock Text="Paket sat" />
+                </StackPanel>
+              </Button>
+              <Button x:Name="SellMembershipButton" Classes="ghost">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <mi:MaterialIcon Kind="CardAccountDetailsStarOutline" Width="18" Height="18" />
+                  <TextBlock Text="Üyelik sat" />
+                </StackPanel>
+              </Button>
+            </StackPanel>
+
+            <Border x:Name="NoEntitlementBox" Classes="pill alarm" HorizontalAlignment="Stretch"
+                    CornerRadius="{StaticResource ButtonCornerRadius}" Padding="14,10">
+              <TextBlock TextWrapping="Wrap" FontWeight="Normal"
+                         Text="Bu danışanın geçerli paketi veya üyeliği yok. Randevu verebilmek için önce paket ya da üyelik satın." />
+            </Border>
+
+            <TextBlock x:Name="MembershipsTitle" Classes="caption" Text="ÜYELİKLER" />
+            <ItemsControl x:Name="MembershipList">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="local:MembershipRow">
+                  <Border Classes="card listCard" Classes.inactive="{Binding !IsActive}">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                      <mi:MaterialIcon Kind="CardAccountDetailsStarOutline" Width="24" Height="24"
+                                       Foreground="{DynamicResource SuccessBrush}" VerticalAlignment="Top" />
+                      <StackPanel Grid.Column="1" Margin="12,0" Spacing="3">
+                        <TextBlock Text="{Binding Name}" FontWeight="Medium" />
+                        <TextBlock Classes="muted" Text="{Binding CoveredText}" TextWrapping="Wrap" />
+                        <TextBlock Classes="caption" LetterSpacing="0" Text="{Binding DetailText}" />
+                      </StackPanel>
+                      <Border Grid.Column="2" Classes="pill" Classes.success="{Binding IsActive}" VerticalAlignment="Top">
+                        <TextBlock Text="{Binding StateText}" />
+                      </Border>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock x:Name="PackagesTitle" Classes="caption" Text="PAKETLER" />
+            <ItemsControl x:Name="PackageList">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="local:PackageRow">
+                  <Border Classes="card listCard" Classes.inactive="{Binding IsInactive}">
+                    <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
+                      <mi:MaterialIcon Kind="{Binding Icon}" Foreground="{Binding ServiceBrush}"
+                                       Width="24" Height="24" VerticalAlignment="Top" />
+                      <StackPanel Grid.Column="1" Margin="12,0" Spacing="3">
+                        <TextBlock Text="{Binding Name}" FontWeight="Medium" />
+                        <TextBlock Classes="caption" LetterSpacing="0" Text="{Binding DetailText}" />
+                      </StackPanel>
+                      <Border Grid.Column="2" Classes="pill" VerticalAlignment="Top"
+                              Classes.success="{Binding IsActive}" Classes.warning="{Binding IsEndingSoon}">
+                        <TextBlock Text="{Binding StateText}" />
+                      </Border>
+                      <ProgressBar Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="12,10,0,0"
+                                   Value="{Binding UsedPercent}" Maximum="100" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- ===== 4) HEDEFLER VE İLERLEME ===== -->
+      <TabItem Header="Hedefler ve ilerleme">
+        <ScrollViewer>
+          <StackPanel Spacing="16" Margin="0,12,0,0">
+            <Grid ColumnDefinitions="*,16,*" Height="240">
+              <Border Classes="card">
+                <Grid RowDefinitions="Auto,*">
+                  <TextBlock Classes="h2" Text="Aylık seans sayısı" />
+                  <lvc:CartesianChart x:Name="SessionChart" Grid.Row="1" TooltipPosition="Hidden" />
+                </Grid>
+              </Border>
+              <Border Grid.Column="2" Classes="card">
+                <Grid RowDefinitions="Auto,*">
+                  <TextBlock Classes="h2" Text="His puanı (1–5)" />
+                  <lvc:CartesianChart x:Name="ScoreChart" Grid.Row="1" TooltipPosition="Hidden" />
+                </Grid>
+              </Border>
+            </Grid>
+
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="h2" Text="Hedefler" />
+                <ItemsControl x:Name="GoalList">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:GoalRow">
+                      <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,4">
+                        <mi:MaterialIcon Classes="check" Kind="CheckCircle" IsVisible="{Binding IsAchieved}" />
+                        <mi:MaterialIcon Kind="FlagOutline" Width="20" Height="20" Foreground="{DynamicResource AccentSoftBrush}"
+                                         IsVisible="{Binding !IsAchieved}" />
+                        <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                          <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                          <TextBlock Classes="caption" LetterSpacing="0" Text="{Binding StartText}" />
+                        </StackPanel>
+                        <Border Grid.Column="2" Classes="pill" VerticalAlignment="Center" Margin="0,0,8,0"
+                                Classes.success="{Binding IsAchieved}" Classes.warning="{Binding IsPaused}">
+                          <TextBlock Text="{Binding StatusText}" />
+                        </Border>
+                        <StackPanel Grid.Column="3" Orientation="Horizontal">
+                          <Button Classes="ghost icon" Tag="achieve" IsVisible="{Binding IsActive}"
+                                  ToolTip.Tip="Tamamlandı olarak işaretle">
+                            <mi:MaterialIcon Kind="Check" Width="18" Height="18" />
+                          </Button>
+                          <Button Classes="ghost icon" Tag="pause" ToolTip.Tip="Durdur / yeniden başlat">
+                            <Panel>
+                              <mi:MaterialIcon Kind="Pause" Width="18" Height="18" IsVisible="{Binding IsActive}" />
+                              <mi:MaterialIcon Kind="Restore" Width="18" Height="18" IsVisible="{Binding !IsActive}" />
+                            </Panel>
+                          </Button>
+                        </StackPanel>
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock x:Name="NoGoalsText" Classes="muted" Text="Henüz hedef eklenmedi." />
+                <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                  <TextBox x:Name="GoalBox" PlaceholderText="Örn: Haftada 2 düzenli seans" />
+                  <Button x:Name="AddGoalButton" Grid.Column="1" Classes="primary" Margin="10,0,0,0" Content="Ekle" />
+                </Grid>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</UserControl>

@@ -1,0 +1,251 @@
+<!--
+  VELVET DUSK – RENK VE ÖLÇÜ KAYNAKLARI
+  =====================================
+  Estetik: alacakaranlıkta grafit ve kadife leylak. Tek bir vurgu ailesi (yumuşak mor-pembe),
+  yarı saydam "cam" yüzeyler ve arkada yavaşça dolaşan bulanık ışık lekeleri. Renk karmaşası yok:
+  durum renkleri (başarı/uyarı/alarm) ve hizmet renkleri düşük doygunlukta, aynı tonda tutulur.
+
+  Uygulamadaki TÜM renkler burada tanımlıdır. View dosyalarına sabit renk yazılmaz.
+
+  İKİ TEMA: ThemeDictionaries içindeki "Dark" ve "Light" sözlükleri aynı anahtarları farklı renklerle tanımlar.
+  Uygulama temayı değiştirince (App.SetTheme) Avalonia doğru sözlüğü seçer. Bu yüzden view'larda ve stillerde
+  bu fırçalara {DynamicResource ...} ile erişilir: StaticResource bir kez okur, tema değişince güncellenmez.
+
+  Temadan BAĞIMSIZ kaynaklar (hizmet renkleri, grafik renkleri, ölçüler) en alttadır; iki temada da okunur
+  orta tonlar seçilmiştir.
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <ResourceDictionary.ThemeDictionaries>
+
+    <!-- ======================================================== KOYU: Velvet Dusk -->
+    <ResourceDictionary x:Key="Dark">
+      <!-- Temel renkler (Color: gradyan ve kod içi kullanım için) -->
+      <Color x:Key="BackgroundColor">#120F12</Color>
+      <Color x:Key="AccentColor">#D9A6CB</Color>
+      <Color x:Key="TextPrimaryColor">#F3EEF2</Color>
+      <Color x:Key="TextSecondaryColor">#A79CA6</Color>
+
+      <!-- Pencere zemini: sol üstten sağ alta grafit gradyan -->
+      <LinearGradientBrush x:Key="WindowBackgroundBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#0E0C0F" />
+        <GradientStop Offset="0.55" Color="#171217" />
+        <GradientStop Offset="1" Color="#221A21" />
+      </LinearGradientBrush>
+
+      <!-- Arkada dolaşan ışık lekeleri (ortası renkli, kenara doğru tamamen şeffaf) -->
+      <RadialGradientBrush x:Key="Orb1Brush">
+        <GradientStop Offset="0" Color="#998A5A80" />
+        <GradientStop Offset="0.5" Color="#338A5A80" />
+        <GradientStop Offset="1" Color="#008A5A80" />
+      </RadialGradientBrush>
+      <RadialGradientBrush x:Key="Orb2Brush">
+        <GradientStop Offset="0" Color="#806C3B5C" />
+        <GradientStop Offset="0.55" Color="#266C3B5C" />
+        <GradientStop Offset="1" Color="#006C3B5C" />
+      </RadialGradientBrush>
+      <RadialGradientBrush x:Key="Orb3Brush">
+        <GradientStop Offset="0" Color="#734E4168" />
+        <GradientStop Offset="0.55" Color="#1F4E4168" />
+        <GradientStop Offset="1" Color="#004E4168" />
+      </RadialGradientBrush>
+
+      <!-- CAM yüzeyler: beyazın çok düşük opaklıkları. Üstte biraz daha parlak (ışık yukarıdan geliyor hissi). -->
+      <LinearGradientBrush x:Key="GlassBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#1FFFFFFF" />
+        <GradientStop Offset="1" Color="#0AFFFFFF" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="GlassStrongBrush" Color="#26FFFFFF" />
+      <SolidColorBrush x:Key="GlassHoverBrush" Color="#14FFFFFF" />
+      <LinearGradientBrush x:Key="GlassBorderBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#38FFFFFF" />
+        <GradientStop Offset="1" Color="#0AFFFFFF" />
+      </LinearGradientBrush>
+      <!-- Sol menü: referanstaki gibi daha koyu, neredeyse siyah cam -->
+      <SolidColorBrush x:Key="SidebarBrush" Color="#B30B090C" />
+      <SolidColorBrush x:Key="InputBrush" Color="#0FFFFFFF" />
+      <SolidColorBrush x:Key="DialogSurfaceBrush" Color="#F21C171B" />
+      <SolidColorBrush x:Key="ScrimBrush" Color="#990B090C" />
+
+      <!-- Düz yüzeyler (cam kullanılamayan yerler: açılır menüler, yedek zemin) -->
+      <SolidColorBrush x:Key="BackgroundBrush" Color="#120F12" />
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#1D181C" />
+      <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="#282127" />
+      <SolidColorBrush x:Key="DividerBrush" Color="#1FFFFFFF" />
+
+      <!-- Vurgu ailesi: kadife leylak -->
+      <SolidColorBrush x:Key="AccentBrush" Color="#D9A6CB" />
+      <SolidColorBrush x:Key="AccentSecondaryBrush" Color="#B97AA8" />
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="#F1DDEA" />        <!-- renkli zemin üstündeki vurgu metni -->
+      <SolidColorBrush x:Key="AccentGlowSoftBrush" Color="#33D9A6CB" />  <!-- vurgu tonunda hafif zemin -->
+      <SolidColorBrush x:Key="OnAccentBrush" Color="#FFFFFF" />          <!-- gradyan buton üstündeki metin -->
+      <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#C995BD" />
+        <GradientStop Offset="1" Color="#8A5A82" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="AccentGradientHoverBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#DDB0D2" />
+        <GradientStop Offset="1" Color="#9E6B95" />
+      </LinearGradientBrush>
+      <!-- Seçili menü öğesi: referanstaki "Dashboard" gibi yumuşak leylak gradyan -->
+      <LinearGradientBrush x:Key="NavSelectedBrush" StartPoint="0%,50%" EndPoint="100%,50%">
+        <GradientStop Offset="0" Color="#B38A5A80" />
+        <GradientStop Offset="1" Color="#4D8A5A80" />
+      </LinearGradientBrush>
+      <RadialGradientBrush x:Key="AccentHaloBrush">
+        <GradientStop Offset="0" Color="#66D9A6CB" />
+        <GradientStop Offset="0.5" Color="#1FD9A6CB" />
+        <GradientStop Offset="1" Color="#00D9A6CB" />
+      </RadialGradientBrush>
+
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F3EEF2" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A79CA6" />
+      <SolidColorBrush x:Key="TextTertiaryBrush" Color="#8C818B" />
+
+      <!-- Durum renkleri: düşük doygunluk -->
+      <SolidColorBrush x:Key="SuccessBrush" Color="#8ED1B0" />
+      <SolidColorBrush x:Key="WarningBrush" Color="#E3BF8A" />
+      <SolidColorBrush x:Key="AlarmBrush" Color="#EE8597" />
+      <SolidColorBrush x:Key="SuccessSoftBrush" Color="#218ED1B0" />
+      <SolidColorBrush x:Key="WarningSoftBrush" Color="#21E3BF8A" />
+      <SolidColorBrush x:Key="AlarmSoftBrush" Color="#26EE8597" />
+
+      <!-- Gölgeler: X Y Bulanıklık Yayılma Renk -->
+      <BoxShadows x:Key="CardShadow">0 12 32 0 #40000000</BoxShadows>
+      <BoxShadows x:Key="GlowShadow">0 8 28 0 #33D9A6CB</BoxShadows>
+      <BoxShadows x:Key="GlowShadowStrong">0 24 64 0 #66000000</BoxShadows>
+      <BoxShadows x:Key="DialogShadow">0 28 80 0 #80000000</BoxShadows>
+    </ResourceDictionary>
+
+    <!-- ======================================================== AÇIK: Velvet Dusk · gün ışığı -->
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="BackgroundColor">#F4EFF3</Color>
+      <Color x:Key="AccentColor">#9C5E8F</Color>
+      <Color x:Key="TextPrimaryColor">#1D171C</Color>
+      <Color x:Key="TextSecondaryColor">#6D626B</Color>
+
+      <LinearGradientBrush x:Key="WindowBackgroundBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#FAF7F9" />
+        <GradientStop Offset="0.55" Color="#F1EAF0" />
+        <GradientStop Offset="1" Color="#E6DCE4" />
+      </LinearGradientBrush>
+
+      <RadialGradientBrush x:Key="Orb1Brush">
+        <GradientStop Offset="0" Color="#99E2BED6" />
+        <GradientStop Offset="0.5" Color="#33E2BED6" />
+        <GradientStop Offset="1" Color="#00E2BED6" />
+      </RadialGradientBrush>
+      <RadialGradientBrush x:Key="Orb2Brush">
+        <GradientStop Offset="0" Color="#80F0CFDB" />
+        <GradientStop Offset="0.55" Color="#26F0CFDB" />
+        <GradientStop Offset="1" Color="#00F0CFDB" />
+      </RadialGradientBrush>
+      <RadialGradientBrush x:Key="Orb3Brush">
+        <GradientStop Offset="0" Color="#80D3C8E6" />
+        <GradientStop Offset="0.55" Color="#26D3C8E6" />
+        <GradientStop Offset="1" Color="#00D3C8E6" />
+      </RadialGradientBrush>
+
+      <LinearGradientBrush x:Key="GlassBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#C7FFFFFF" />
+        <GradientStop Offset="1" Color="#8CFFFFFF" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="GlassStrongBrush" Color="#F2FFFFFF" />
+      <SolidColorBrush x:Key="GlassHoverBrush" Color="#80FFFFFF" />
+      <LinearGradientBrush x:Key="GlassBorderBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#FFFFFFFF" />
+        <GradientStop Offset="1" Color="#1F6B4F66" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="SidebarBrush" Color="#B8FFFFFF" />
+      <SolidColorBrush x:Key="InputBrush" Color="#B3FFFFFF" />
+      <SolidColorBrush x:Key="DialogSurfaceBrush" Color="#F7FBF8FA" />
+      <SolidColorBrush x:Key="ScrimBrush" Color="#8CE9E1E7" />
+
+      <SolidColorBrush x:Key="BackgroundBrush" Color="#F4EFF3" />
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="#F3ECF1" />
+      <SolidColorBrush x:Key="DividerBrush" Color="#1A3A2A37" />
+
+      <SolidColorBrush x:Key="AccentBrush" Color="#9C5E8F" />
+      <SolidColorBrush x:Key="AccentSecondaryBrush" Color="#7E4573" />
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="#7E4573" />
+      <SolidColorBrush x:Key="AccentGlowSoftBrush" Color="#1FB97AA8" />
+      <SolidColorBrush x:Key="OnAccentBrush" Color="#FFFFFF" />
+      <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#B97AA8" />
+        <GradientStop Offset="1" Color="#7E4573" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="AccentGradientHoverBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#C78DB7" />
+        <GradientStop Offset="1" Color="#8E5383" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="NavSelectedBrush" StartPoint="0%,50%" EndPoint="100%,50%">
+        <GradientStop Offset="0" Color="#40B97AA8" />
+        <GradientStop Offset="1" Color="#14B97AA8" />
+      </LinearGradientBrush>
+      <RadialGradientBrush x:Key="AccentHaloBrush">
+        <GradientStop Offset="0" Color="#59B97AA8" />
+        <GradientStop Offset="0.5" Color="#1AB97AA8" />
+        <GradientStop Offset="1" Color="#00B97AA8" />
+      </RadialGradientBrush>
+
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#1D171C" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#6D626B" />
+      <SolidColorBrush x:Key="TextTertiaryBrush" Color="#958A93" />
+
+      <SolidColorBrush x:Key="SuccessBrush" Color="#2E8F68" />
+      <SolidColorBrush x:Key="WarningBrush" Color="#A8732A" />
+      <SolidColorBrush x:Key="AlarmBrush" Color="#C44660" />
+      <SolidColorBrush x:Key="SuccessSoftBrush" Color="#1F2E8F68" />
+      <SolidColorBrush x:Key="WarningSoftBrush" Color="#1FA8732A" />
+      <SolidColorBrush x:Key="AlarmSoftBrush" Color="#1FC44660" />
+
+      <BoxShadows x:Key="CardShadow">0 10 30 0 #145A3A52</BoxShadows>
+      <BoxShadows x:Key="GlowShadow">0 8 24 0 #297E4573</BoxShadows>
+      <BoxShadows x:Key="GlowShadowStrong">0 24 60 0 #265A3A52</BoxShadows>
+      <BoxShadows x:Key="DialogShadow">0 28 80 0 #335A3A52</BoxShadows>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- ======================================================== TEMADAN BAĞIMSIZ -->
+
+  <!-- Hizmet renkleri: aynı yumuşaklıkta, iki temada da okunur orta tonlar. -->
+  <Color x:Key="ServiceRedLightColor">#D9849B</Color>
+  <Color x:Key="ServiceSaunaColdPlungeColor">#D4A06E</Color>
+  <Color x:Key="ServiceColdPlungeColor">#7FA6D3</Color>
+  <Color x:Key="ServiceHydrogenWaterColor">#6FB8AA</Color>
+  <Color x:Key="ServiceBreathHrvColor">#A08BD6</Color>
+  <SolidColorBrush x:Key="ServiceRedLightBrush" Color="{StaticResource ServiceRedLightColor}" />
+  <SolidColorBrush x:Key="ServiceSaunaColdPlungeBrush" Color="{StaticResource ServiceSaunaColdPlungeColor}" />
+  <SolidColorBrush x:Key="ServiceColdPlungeBrush" Color="{StaticResource ServiceColdPlungeColor}" />
+  <SolidColorBrush x:Key="ServiceHydrogenWaterBrush" Color="{StaticResource ServiceHydrogenWaterColor}" />
+  <SolidColorBrush x:Key="ServiceBreathHrvBrush" Color="{StaticResource ServiceBreathHrvColor}" />
+
+  <!-- Grafik renkleri (LiveCharts, ChartPalette okur): iki temada da görünen orta tonlar. -->
+  <Color x:Key="ChartPrimaryColor">#B07AA6</Color>
+  <Color x:Key="ChartSecondaryColor">#D9849B</Color>
+  <Color x:Key="ChartLabelColor">#8E8590</Color>
+  <Color x:Key="ChartGridColor">#338E8590</Color>
+
+  <!-- ===== Ölçüler ===== -->
+  <CornerRadius x:Key="CardCornerRadius">22</CornerRadius>
+  <CornerRadius x:Key="PanelCornerRadius">28</CornerRadius>
+  <CornerRadius x:Key="ButtonCornerRadius">14</CornerRadius>
+  <CornerRadius x:Key="PillCornerRadius">999</CornerRadius>
+  <Thickness x:Key="CardPadding">22</Thickness>
+  <Thickness x:Key="PagePadding">32,28</Thickness>
+
+  <!-- ===== Yazı tipleri =====
+       Başlıklar: Cormorant Garamond – ince, zarif, dergi havasında bir serif.
+       Metin: Jost – ince (Light), geometrik ve sade. İkisi de SIL Open Font License (Fonts klasöründe).
+       Cormorant'ın harfleri küçük göründüğü için başlık boyutları biraz büyük seçildi. -->
+  <FontFamily x:Key="BodyFont">avares://WellnessStudio/Fonts#Jost</FontFamily>
+  <FontFamily x:Key="DisplayFont">avares://WellnessStudio/Fonts#Cormorant Garamond</FontFamily>
+  <x:Double x:Key="FontSizeDisplay">40</x:Double>
+  <x:Double x:Key="FontSizeTitle">34</x:Double>
+  <x:Double x:Key="FontSizeSubtitle">22</x:Double>
+  <x:Double x:Key="FontSizeBody">14</x:Double>
+  <x:Double x:Key="FontSizeCaption">12</x:Double>
+
+</ResourceDictionary>

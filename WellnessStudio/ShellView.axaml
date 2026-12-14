@@ -1,0 +1,100 @@
+<!--
+  KABUK: giriş yapıldıktan sonra görünen ekran.
+  Solda cam panelde role göre oluşan menü, sağda başlık (selamlama + kullanıcı rozeti) ve seçili sayfa.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:WellnessStudio"
+             xmlns:mi="using:Material.Icons.Avalonia"
+             x:Class="WellnessStudio.ShellView">
+
+  <Grid ColumnDefinitions="256,*" Margin="16">
+
+    <!-- ================= SOL MENÜ ================= -->
+    <Border Grid.Column="0" Classes="sidebar">
+      <Grid RowDefinitions="Auto,*,Auto" Margin="16,22">
+
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Margin="6,0,0,30">
+          <Grid Width="40" Height="40" VerticalAlignment="Center">
+            <Ellipse Classes="breathe" Fill="{DynamicResource AccentHaloBrush}" Width="64" Height="64" Margin="-12" />
+            <Border Classes="logoMark" Width="40" Height="40">
+              <mi:MaterialIcon Kind="SpaOutline" Width="22" Height="22" />
+            </Border>
+          </Grid>
+          <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Spacing="0">
+            <TextBlock Classes="h2" Text="Wellness Studio OS" FontSize="19" />
+            <TextBlock Classes="caption" Text="Wellness stüdyo yönetimi" LetterSpacing="0.4" FontSize="11" />
+          </StackPanel>
+        </Grid>
+
+        <!-- Menü: öğeleri ShellView.axaml.cs kullanıcının rolüne göre doldurur. -->
+        <ListBox x:Name="MenuList" Grid.Row="1" Classes="nav">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="local:MenuEntry">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <mi:MaterialIcon Kind="{Binding Icon}" Width="20" Height="20" />
+                <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Tema anahtarı: Koyu | Açık -->
+        <Border Grid.Row="2" Classes="segmented" ToolTip.Tip="Temayı değiştir (koyu / açık)">
+          <Grid ColumnDefinitions="*,*">
+            <Button x:Name="DarkButton" Classes="segment">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <mi:MaterialIcon Kind="WeatherNight" Width="15" Height="15" />
+                <TextBlock Text="Koyu" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button x:Name="LightButton" Grid.Column="1" Classes="segment">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <mi:MaterialIcon Kind="WeatherSunny" Width="15" Height="15" />
+                <TextBlock Text="Açık" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+          </Grid>
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- ================= İÇERİK ================= -->
+    <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="30,10,14,6">
+
+      <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+        <StackPanel VerticalAlignment="Center" Spacing="0">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Classes="muted" Text="Hoş geldin, " VerticalAlignment="Bottom" />
+            <TextBlock x:Name="GreetingName" Classes="script accent" FontSize="18" VerticalAlignment="Bottom" />
+            <TextBlock x:Name="TodayText" Classes="muted" VerticalAlignment="Bottom" />
+          </StackPanel>
+          <TextBlock x:Name="PageTitle" Classes="h1" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <Border Classes="userChip">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Border Classes="avatar solid" Width="34" Height="34" VerticalAlignment="Center">
+                <TextBlock x:Name="UserInitials" FontSize="15" />
+              </Border>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="UserName" FontWeight="Medium" FontSize="13" />
+                <TextBlock x:Name="UserRoleText" Classes="caption" LetterSpacing="0.4" FontSize="11" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <Button x:Name="SignOutButton" Classes="round" ToolTip.Tip="Çıkış yap">
+            <mi:MaterialIcon Kind="Logout" Width="18" Height="18" />
+          </Button>
+        </StackPanel>
+      </Grid>
+
+      <TransitioningContentControl x:Name="Page" Grid.Row="1">
+        <TransitioningContentControl.PageTransition>
+          <local:FadeRiseTransition />
+        </TransitioningContentControl.PageTransition>
+      </TransitioningContentControl>
+    </Grid>
+  </Grid>
+</UserControl>

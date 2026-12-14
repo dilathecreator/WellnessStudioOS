@@ -1,0 +1,29 @@
+<!--
+  ANA PENCERE
+  İçinde ya giriş ekranı (LoginView) ya da menülü kabuk (ShellView) gösterilir; hangisi olduğuna
+  MainWindow.axaml.cs karar verir.
+  Katmanlar (arkadan öne):
+    1) İşletim sisteminin bulanık pencere zemini (Windows: Acrylic/Mica, macOS: bulanık arka plan).
+       Desteklenmiyorsa TransparencyBackgroundFallback'teki düz renk kullanılır.
+    2) AuroraBackground: hafif şeffaf gradyan + yavaşça dolaşan ışık lekeleri.
+    3) Screen: o anki ekran. Ekran değişince FadeRise geçişi oynar.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:WellnessStudio"
+        x:Class="WellnessStudio.MainWindow"
+        Title="Wellness Studio OS"
+        Width="1440" Height="900" MinWidth="1100" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent"
+        TransparencyLevelHint="AcrylicBlur, Mica, None"
+        TransparencyBackgroundFallback="{DynamicResource BackgroundBrush}">
+  <Panel>
+    <local:AuroraBackground />
+    <TransitioningContentControl x:Name="Screen">
+      <TransitioningContentControl.PageTransition>
+        <local:FadeRiseTransition Duration="0:0:0.45" Offset="24" />
+      </TransitioningContentControl.PageTransition>
+    </TransitioningContentControl>
+  </Panel>
+</Window>
