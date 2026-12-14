@@ -13,6 +13,9 @@ public partial class SettingsPage : UserControl
     private readonly User user;
     private List<MinutesRow> minutes = new();
 
+    // Demo veri yüklenince kabuğa (ShellView) haber verir: oturum kapatılır, giriş ekranına dönülür.
+    public event Action? DemoLoaded;
+
     public SettingsPage() : this(new StudioData(), new User { Role = UserRole.Admin })
     {
     }
@@ -25,6 +28,7 @@ public partial class SettingsPage : UserControl
 
         SaveStudioButton.Click += OnSaveStudio;
         SavePinButton.Click += OnSavePin;
+        LoadDemoButton.Click += OnLoadDemo;
         NewUserButton.Click += (_, _) => OpenDialog(new UserDialog(data, user, null));
         NewPackageButton.Click += (_, _) => OpenDialog(new TemplateDialog(data, false, null));
         NewMembershipButton.Click += (_, _) => OpenDialog(new TemplateDialog(data, true, null));
@@ -94,6 +98,29 @@ public partial class SettingsPage : UserControl
     }
 
     // Başarı yeşil, hata kırmızı kutuda gösterilir.
+    /// <summary>
+    /// Demo veriyi yükler (onaydan sonra). Kullanıcı listesi de değiştiği için oturum kapatılır;
+    /// demo hesaplarla (admin / admin123) tekrar giriş yapılır.
+    /// </summary>
+    private void OnLoadDemo(object? sender, RoutedEventArgs e)
+    {
+        var dialog = new ConfirmDialog(
+            "Demo veriyi yükle",
+            "Mevcut bütün veriler (danışanlar, randevular, kullanıcılar, ayarlar) silinip yerine örnek veri yüklenecek. " +
+            "Ardından giriş ekranına dönülür; admin / admin123 ile tekrar giriş yapın. Bu işlem geri alınamaz.",
+            "Yükle");
+        dialog.Closed += confirmed =>
+        {
+            CloseDialog(false);
+            if (!confirmed)
+                return;
+            data.ReplaceWith(DemoData.Create(DateTime.Now));
+            StudioStore.Save(data);
+            DemoLoaded?.Invoke();
+        };
+        ShowDialog(dialog);
+    }
+
     private static void ShowMessage(Border box, TextBlock text, string message, bool success)
     {
         text.Text = message;

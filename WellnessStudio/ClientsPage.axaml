@@ -1,6 +1,6 @@
 <!--
   DANIŞANLAR SAYFASI
-  Sol: arama kutusu + "Yeni" + filtre çipleri + danışan listesi.
+  Sol: arama kutusu + "Yeni" + filtre çipleri + işlem mesajı / "Filtreyi temizle" + danışan listesi.
   Sağ: seçili danışanın kartı (ClientCard). Seçim yoksa "Danışan seçin" ekranı.
   En üst katman: diyalog açıkken yarı saydam perde + ortada diyalog.
 -->
@@ -13,7 +13,7 @@
     <Grid ColumnDefinitions="360,24,*">
 
       <!-- ================= SOL: LİSTE ================= -->
-      <Grid Grid.Column="0" RowDefinitions="Auto,Auto,*">
+      <Grid Grid.Column="0" RowDefinitions="Auto,Auto,Auto,*">
         <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
           <TextBox x:Name="SearchBox" PlaceholderText="Ad veya telefon ile ara">
             <TextBox.InnerLeftContent>
@@ -36,7 +36,24 @@
           </ListBox.ItemsPanel>
         </ListBox>
 
-        <Border Grid.Row="2" Classes="card" Padding="6">
+        <!-- İşlem sonucu (eklendi / güncellendi / silindi / silinemedi) ve filtre durumu -->
+        <StackPanel Grid.Row="2" Spacing="8">
+          <Border x:Name="ResultMessage" Classes="pill" IsVisible="False" HorizontalAlignment="Stretch"
+                  CornerRadius="{StaticResource ButtonCornerRadius}" Padding="14,10" Margin="0,0,0,4">
+            <TextBlock x:Name="ResultText" TextWrapping="Wrap" FontWeight="Normal" />
+          </Border>
+          <Grid x:Name="FilterInfo" ColumnDefinitions="*,Auto" IsVisible="False" Margin="0,0,0,8">
+            <TextBlock x:Name="FilterInfoText" Classes="caption" LetterSpacing="0" VerticalAlignment="Center" />
+            <Button x:Name="ClearFilterButton" Grid.Column="1" Classes="ghost compact" ToolTip.Tip="Aramayı ve filtreyi temizle, bütün danışanları göster">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <mi:MaterialIcon Kind="FilterRemoveOutline" Width="15" Height="15" />
+                <TextBlock Text="Filtreyi temizle" />
+              </StackPanel>
+            </Button>
+          </Grid>
+        </StackPanel>
+
+        <Border Grid.Row="3" Classes="card" Padding="6">
           <Grid>
             <ListBox x:Name="ClientList" Classes="rows">
               <ListBox.ItemTemplate>
@@ -77,6 +94,9 @@
             <TextBlock x:Name="NoResultsText" Classes="muted" IsVisible="False" Margin="16"
                        HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"
                        Text="Aramaya uyan danışan bulunamadı. Filtreyi veya arama metnini değiştirin." />
+            <TextBlock x:Name="NoClientsText" Classes="muted" IsVisible="False" Margin="16"
+                       HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"
+                       Text="Henüz danışan yok. &quot;Yeni&quot; ile ilk danışanı ekleyin." />
           </Grid>
         </Border>
       </Grid>

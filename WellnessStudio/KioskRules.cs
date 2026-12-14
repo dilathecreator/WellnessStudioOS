@@ -7,7 +7,7 @@ namespace WellnessStudio;
 ///   - Kiosk danışanın sağlık bilgisini ve telefonunu ekrana yazmaz; adı "Ayşe Y." biçiminde görünür.
 ///   - Onam eksikse veya sağlık uyarısı hizmeti engelliyorsa giriş yine alınır ama "resepsiyona uğrayın" denir.
 ///   - Bugün tamamlanan ve henüz puanlanmamış seans kiosktan puanlanabilir.
-///   - Kiosktan çıkış yönetici PIN'i ister (varsayılan 1234).
+///   - Kiosktan çıkış personel PIN'i ister (varsayılan 1234).
 /// </summary>
 public static class KioskRules
 {

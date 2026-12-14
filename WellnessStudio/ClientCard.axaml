@@ -42,12 +42,21 @@
             </Border>
           </WrapPanel>
         </StackPanel>
-        <Button x:Name="EditButton" Grid.Column="2" Classes="ghost" VerticalAlignment="Top">
-          <StackPanel Orientation="Horizontal" Spacing="6">
-            <mi:MaterialIcon Kind="PencilOutline" Width="16" Height="16" />
-            <TextBlock Text="Düzenle" />
-          </StackPanel>
-        </Button>
+        <!-- Düzenle ve Sil: kart sadece bir danışan seçiliyken görünür, seçim yokken bu butonlara ulaşılamaz. -->
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Top">
+          <Button x:Name="EditButton" Classes="ghost">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <mi:MaterialIcon Kind="PencilOutline" Width="16" Height="16" />
+              <TextBlock Text="Düzenle" />
+            </StackPanel>
+          </Button>
+          <Button x:Name="DeleteButton" Classes="ghost dangerText" ToolTip.Tip="Danışanı sil">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <mi:MaterialIcon Kind="TrashCanOutline" Width="16" Height="16" />
+              <TextBlock Text="Sil" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
       </Grid>
     </Border>
 

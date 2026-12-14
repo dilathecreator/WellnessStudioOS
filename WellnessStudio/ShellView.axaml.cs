@@ -56,7 +56,7 @@ public partial class ShellView : UserControl
             "myday" => new MyDayPage(data, user),
             "devices" => new DevicesPage(data, user),
             "kiosk" => new KioskPage(data),
-            "settings" => new SettingsPage(data, user),
+            "settings" => CreateSettingsPage(),
             _ => throw new InvalidOperationException($"Menüde bilinmeyen sayfa: {entry.Key}"),
         };
     }
@@ -78,6 +78,14 @@ public partial class ShellView : UserControl
     {
         DarkButton.Classes.Set("active", data.Settings.IsDarkTheme);
         LightButton.Classes.Set("active", !data.Settings.IsDarkTheme);
+    }
+
+    private SettingsPage CreateSettingsPage()
+    {
+        var page = new SettingsPage(data, user);
+        // Demo veri yüklenince kullanıcı listesi değişir: oturum kapatılıp giriş ekranına dönülür.
+        page.DemoLoaded += () => SignedOut?.Invoke();
+        return page;
     }
 
     private void OnSignOut(object? sender, RoutedEventArgs e)

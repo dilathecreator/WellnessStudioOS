@@ -107,6 +107,9 @@
                   <TextBlock Classes="muted" TextWrapping="Wrap"
                              Text="Bütün veriler bu bilgisayarda tek bir dosyada tutulur. Yedek almak için uygulama kapalıyken bu dosyayı kopyalayın." />
                   <SelectableTextBlock x:Name="DataPathText" FontSize="13" TextWrapping="Wrap" />
+                  <TextBlock Classes="muted" FontSize="13" TextWrapping="Wrap" Margin="0,6,0,0"
+                             Text="İlk açılışta danışan listesi boştur. Denemek için örnek veri yükleyebilirsiniz: 25 danışan, 90 günlük geçmiş ve önümüzdeki günlerin randevuları. Mevcut bütün veriler silinir." />
+                  <Button x:Name="LoadDemoButton" Classes="danger" Content="Demo veriyi yükle" HorizontalAlignment="Left" />
                 </StackPanel>
               </Border>
             </StackPanel>

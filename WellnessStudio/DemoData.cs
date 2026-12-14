@@ -1,7 +1,8 @@
 namespace WellnessStudio;
 
 /// <summary>
-/// İlk açılışta sunum için gerçekçi Türkçe demo veri üretir: 4 kullanıcı, 6 cihaz, 25 danışan,
+/// Başlangıç verisi (CreateStarter) ve sunum için gerçekçi Türkçe demo veri (Create, Ayarlar > "Demo veriyi yükle"):
+/// 4 kullanıcı, 6 cihaz, 25 danışan,
 /// paket/üyelik şablonları, son 90 günün seans geçmişi (paket satışları ve ödemelerle birlikte)
 /// ve son / önümüzdeki 6 günün randevuları.
 /// Rastgelelik sabit bir tohumla (seed) üretilir: her kurulumda aynı veri oluşur.
@@ -34,10 +35,12 @@ public static class DemoData
         "Ayda 8 seansı tamamlamak",
     };
 
-    public static StudioData Create(DateTime now)
+    /// <summary>
+    /// İLK AÇILIŞ (veri dosyası yok): danışan ve randevu listesi BOŞ başlar.
+    /// Giriş yapılabilsin ve stüdyo çalışabilsin diye personel hesapları, cihazlar ve satış şablonları oluşturulur.
+    /// </summary>
+    public static StudioData CreateStarter()
     {
-        var rng = new Random(Seed);
-        var today = DateOnly.FromDateTime(now);
         var data = new StudioData();
 
         data.Settings.StudioName = "Lumen Wellness Studio";
@@ -50,6 +53,18 @@ public static class DemoData
 
         AddTemplates(data);
         AddDevices(data);
+        return data;
+    }
+
+    /// <summary>
+    /// DEMO VERİ (Ayarlar > "Demo veriyi yükle"): başlangıç verisine ek olarak 25 danışan, 90 günlük geçmiş ve
+    /// önümüzdeki günlerin randevuları. Aynı tohumla (Seed) üretildiği için her seferinde aynı veri çıkar.
+    /// </summary>
+    public static StudioData Create(DateTime now)
+    {
+        var rng = new Random(Seed);
+        var today = DateOnly.FromDateTime(now);
+        var data = CreateStarter();
         AddServiceHistory(data, now);
 
         var usedPhones = new HashSet<string>();

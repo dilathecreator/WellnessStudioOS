@@ -1,0 +1,24 @@
+<!--
+  ONAY PENCERESİ (silme, demo veri yükleme gibi geri alınamayan işlemler için).
+  Sayfanın üstünde, perdenin ortasında açılır. Closed(true) = onaylandı, Closed(false) = vazgeçildi.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mi="using:Material.Icons.Avalonia"
+             x:Class="WellnessStudio.ConfirmDialog">
+  <Border Classes="card dialog" Width="460">
+    <StackPanel Spacing="14">
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <Border Classes="confirmIcon" Width="40" Height="40" CornerRadius="20">
+          <mi:MaterialIcon Kind="AlertOutline" Width="22" Height="22" />
+        </Border>
+        <TextBlock x:Name="TitleText" Classes="h1" Text="Emin misiniz?" VerticalAlignment="Center" />
+      </StackPanel>
+      <TextBlock x:Name="MessageText" TextWrapping="Wrap" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,6,0,0">
+        <Button x:Name="CancelButton" Classes="ghost" Content="Vazgeç" IsCancel="True" />
+        <Button x:Name="ConfirmButton" Classes="danger" Content="Sil" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

@@ -49,6 +49,31 @@ public static class ClientRules
         return data.Clients.Any(c => c.Phone == normalizedPhone && c.Id != exceptClientId);
     }
 
+    // ---------------------------------------------------------------- Silme
+
+    /// <summary>
+    /// Danışan silinebilir mi? Açık (bundan sonraki planlı / gelmiş) randevusu varsa silinemez:
+    /// önce randevular iptal edilmeli, yoksa takvimde sahibi olmayan randevu kalırdı. Sorun yoksa null.
+    /// </summary>
+    public static string? CanDelete(StudioData data, Client client, DateTime now)
+    {
+        int open = data.Appointments.Count(a => a.ClientId == client.Id && AppointmentRules.IsOpen(a) && a.End > now);
+        if (open > 0)
+            return $"{client.FullName} için {open} açık randevu var. Önce takvimden iptal edin, sonra silin.";
+        return null;
+    }
+
+    /// <summary>
+    /// Danışanı Id'sine göre siler: kartı (paketler, ödemeler, geçmiş) ve geçmiş randevuları birlikte gider.
+    /// Listedeki sıraya (index) göre değil Id'ye göre silindiği için filtre açıkken de doğru kayıt silinir.
+    /// Silinen danışan sayısını döndürür (bulunamazsa 0).
+    /// </summary>
+    public static int Delete(StudioData data, int clientId)
+    {
+        data.Appointments.RemoveAll(a => a.ClientId == clientId);
+        return data.Clients.RemoveAll(c => c.Id == clientId);
+    }
+
     private static bool IsValidEmail(string email)
     {
         return MailAddress.TryCreate(email.Trim(), out var address) && address.Host.Contains('.');

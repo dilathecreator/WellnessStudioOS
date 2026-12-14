@@ -21,6 +21,25 @@ public class StudioData
         LastId++;
         return LastId;
     }
+
+    /// <summary>
+    /// Bütün veriyi başka bir veriyle değiştirir (Ayarlar > "Demo veriyi yükle").
+    /// Yeni nesne oluşturmak yerine bu nesnenin içi değiştirilir: pencere ve sayfalar aynı nesneyi kullanmaya devam eder.
+    /// Tema seçimi korunur.
+    /// </summary>
+    public void ReplaceWith(StudioData other)
+    {
+        bool dark = Settings.IsDarkTheme;
+        Settings = other.Settings;
+        Settings.IsDarkTheme = dark;
+        Users = other.Users;
+        Clients = other.Clients;
+        PackageTemplates = other.PackageTemplates;
+        MembershipTemplates = other.MembershipTemplates;
+        Devices = other.Devices;
+        Appointments = other.Appointments;
+        LastId = other.LastId;
+    }
 }
 
 /// <summary>Stüdyo ayarları.</summary>

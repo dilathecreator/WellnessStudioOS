@@ -1,6 +1,6 @@
 <!--
   KİOSK SAYFASI (yönetici ve resepsiyon). Kiosk penceresini başlatır ve bugün kiosktan yapılan girişleri listeler.
-  Kiosk açıkken bu pencere kullanılamaz; kiosktan sadece yönetici PIN'iyle çıkılır.
+  Kiosk açıkken bu pencere kullanılamaz; kiosktan sadece personel PIN'iyle çıkılır.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -10,8 +10,10 @@
   <Grid ColumnDefinitions="*,24,*">
 
     <!-- Sol: kiosku başlat -->
-    <Border Classes="card" Padding="36">
-      <StackPanel Spacing="18" VerticalAlignment="Center" MaxWidth="460">
+    <!-- Küçük pencerede içerik kaydırılır; "Kiosk modunu başlat" butonu hep ulaşılabilir kalır. -->
+    <Border Classes="card" Padding="36,8,20,8">
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="18" VerticalAlignment="Center" MaxWidth="460" Margin="0,28,16,28">
         <Grid Width="72" Height="72" HorizontalAlignment="Left" Margin="0,0,0,6">
           <Ellipse Classes="breathe" Fill="{DynamicResource AccentHaloBrush}" Width="140" Height="140" Margin="-34" />
           <Border Classes="logoMark" Width="72" Height="72" CornerRadius="24">
@@ -36,11 +38,23 @@
           </StackPanel>
           <StackPanel Orientation="Horizontal" Spacing="10">
             <mi:MaterialIcon Kind="LockOutline" Width="20" Height="20" Foreground="{DynamicResource AccentBrush}" />
-            <TextBlock Text="Çıkış için yönetici PIN'i gerekir (sol alttaki kilit)." VerticalAlignment="Center" />
+            <TextBlock Text="Çıkış için personel PIN'i gerekir (sol alttaki kilit)." VerticalAlignment="Center" />
           </StackPanel>
         </StackPanel>
+        <!-- Kioskun nasıl kullanıldığını anlatan not -->
+        <Border Classes="card inset">
+          <StackPanel Spacing="6">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <mi:MaterialIcon Kind="InformationOutline" Width="18" Height="18" Foreground="{DynamicResource AccentBrush}" />
+              <TextBlock FontWeight="Medium" Text="Nasıl kullanılır?" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Classes="muted" FontSize="13" TextWrapping="Wrap"
+                       Text="Kiosk, resepsiyon bilgisayarına bağlı girişteki ekranda açılır. Görevli sabah buradan başlatır, akşam PIN'le kapatır. PIN danışana sorulmaz: danışanın kiosku kapatıp yönetim ekranına geçmesini engeller." />
+          </StackPanel>
+        </Border>
         <Button x:Name="StartButton" Classes="primary" Content="Kiosk modunu başlat" HorizontalAlignment="Left" Margin="0,8,0,0" />
       </StackPanel>
+      </ScrollViewer>
     </Border>
 
     <!-- Sağ: bugün kiosktan girişler -->

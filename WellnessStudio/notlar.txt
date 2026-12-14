@@ -1,7 +1,7 @@
 --Wellness Studio OS notlar--
 
 *PROJE YAPISI*
-FilmBul'daki gibi düz (flat) yapı: tüm .cs ve .axaml dosyaları aynı klasörde.
+Flat yapı. Tüm .cs ve .axaml dosyaları aynı klasörde.
 Her ekran = bir .axaml (görünüm) + bir .axaml.cs (code-behind).
 x:Name: axaml'daki kontrole isim verir, code-behind'da o isimle kullanırız.
 Click += : butona tıklanınca çalışacak metodu bağlar.
@@ -15,18 +15,24 @@ Diyaloglar ayrı pencere değil: sayfanın üstüne yarı saydam katman (DialogL
 MovieStore mantığı -> StudioStore.
 Kaydetmek --> serialize + dosyaya yaz (önce .tmp dosyasına yaz, sonra asıl dosyanın üstüne taşı)
 Açılışta geri getirmek --> dosyayı oku + deserialize
-Dosya yoksa --> demo veriyi oluştur ve kaydet.
-Dosya bozuksa --> .bozuk uzantısıyla kenara al, demo veriyle devam et.
+Her ekleme / güncelleme / silmeden sonra StudioStore.Save çağrılır (hemen dosyaya yazılır).
+Dosya yoksa --> danışan listesi BOŞ başlar. Giriş yapılabilsin diye personel hesapları, cihazlar,
+  paket / üyelik şablonları oluşturulur ve kaydedilir (DemoData.CreateStarter).
+Dosya bozuksa --> .bozuk uzantısıyla kenara al, aynı boş başlangıçla devam et.
+Örnek veri: Ayarlar > Stüdyo > "Demo veriyi yükle" (onay ister, mevcut veriyi siler, giriş ekranına döner).
 Konum: LocalApplicationData/WellnessStudioOS/studio.json
   (Mac: ~/Library/Application Support/WellnessStudioOS/studio.json)
-  Demo veriyi baştan üretmek için uygulama kapalıyken bu dosyayı silmek yeterli.
+  Baştan (boş) başlamak için uygulama kapalıyken bu dosyayı silmek yeterli.
 WELLNESS_DATA_PATH ortam değişkeni verilirse o dosya kullanılır (testlerde işe yarıyor).
 
 *KURALLAR NEREDE?*
 Kural sınıfları ekran bilmez; "şimdi / bugün" parametre olarak gelir, bu yüzden test edilebilir.
 PackageRules: paket/üyelik geçerli mi, bitmek üzere mi, seans hakkı var mı.
   Önce üyelik (günlük limit), yoksa son kullanma tarihi en yakın paket.
-ClientRules: telefon normalleştirme (05XXXXXXXXX), form doğrulama, aynı telefon kontrolü.
+ClientRules: telefon normalleştirme (05XXXXXXXXX), form doğrulama, aynı telefon kontrolü, silme.
+  Silme onay penceresinden sonra yapılır (ConfirmDialog). Açık randevusu olan danışan silinemez.
+  Silme Id ile yapılır (isimle değil): filtre açıkken bile seçili kart hangi danışansa o silinir.
+  Danışanla birlikte onun randevuları da silinir (takvimde sahipsiz randevu kalmasın diye).
 SalesRules: paket / üyelik satışı + ödeme kaydı.
 AppointmentRules: randevu doğrulama (çakışma, cihaz-hizmet uyumu, seans hakkı, onam), giriş / tamamlama / iptal.
   Sauna randevusu eşli soğuk küveti de dolu sayar.

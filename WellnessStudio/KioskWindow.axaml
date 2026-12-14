@@ -2,7 +2,7 @@
   KİOSK PENCERESİ (tam ekran). Stüdyo girişindeki tablet / ekranda danışanın kendisi kullanır.
   Ekranlar (aynı anda biri görünür):
     Hoş geldiniz → Telefon numarası → Bugünkü randevular → (Giriş yap | Seansı puanla) → Teşekkürler
-    Kilit simgesi → Yönetici PIN'i → pencere kapanır
+    Kilit simgesi → Personel PIN'i → pencere kapanır
   Bir süre dokunulmazsa ana ekrana döner. Danışanın telefonu ve sağlık bilgisi ekrana yazılmaz.
 -->
 <Window xmlns="https://github.com/avaloniaui"
@@ -133,10 +133,10 @@
           <Button x:Name="DoneButton" Classes="ghost kioskBack" Content="Tamam" HorizontalAlignment="Center" />
         </StackPanel>
 
-        <!-- 6) Yönetici PIN'i (çıkış) -->
+        <!-- 6) Personel PIN'i (çıkış) -->
         <StackPanel x:Name="PinPanel" Spacing="16" HorizontalAlignment="Center" IsVisible="False">
           <TextBlock Classes="kioskHeading" Text="Kiosktan çıkış" HorizontalAlignment="Center" />
-          <TextBlock Classes="kioskLead" Text="Yönetici PIN'ini girin." HorizontalAlignment="Center" />
+          <TextBlock Classes="kioskLead" Text="Personel PIN'ini girin." HorizontalAlignment="Center" />
           <TextBlock x:Name="PinDots" Classes="kioskPhone" HorizontalAlignment="Center" />
           <TextBlock x:Name="PinError" Classes="kioskError" HorizontalAlignment="Center" TextAlignment="Center" />
           <local:Keypad x:Name="PinKeypad" />

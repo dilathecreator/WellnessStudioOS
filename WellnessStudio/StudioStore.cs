@@ -58,8 +58,9 @@ public static class StudioStore
     }
 
     /// <summary>
-    /// Açılışta çağrılır. Dosya varsa okunur. Yoksa (ilk açılış) demo veri üretilip kaydedilir.
-    /// Dosya bozuksa uygulama çökmez: bozuk dosya ".bozuk" uzantısıyla saklanır ve yeni demo veri oluşturulur.
+    /// Açılışta çağrılır. Dosya varsa okunur ve son hali yüklenir.
+    /// Yoksa (ilk açılış) danışan listesi boş başlar (DemoData.CreateStarter).
+    /// Dosya bozuksa uygulama çökmez: bozuk dosya ".bozuk" uzantısıyla saklanır ve boş listeyle başlanır.
     /// </summary>
     public static StudioData LoadOrCreate()
     {
@@ -88,8 +89,11 @@ public static class StudioStore
             File.Move(FilePath, FilePath + ".bozuk", true);
         }
 
-        var demo = DemoData.Create(DateTime.Now);
-        Save(demo);
-        return demo;
+        // Dosya yok (ilk açılış) veya bozuk: danışan ve randevu listesi boş başlar.
+        // Personel hesapları, cihazlar ve satış şablonları hazır gelir (giriş yapılabilsin diye).
+        // Örnek veriyle denemek için: Ayarlar > Stüdyo > "Demo veriyi yükle".
+        var starter = DemoData.CreateStarter();
+        Save(starter);
+        return starter;
     }
 }

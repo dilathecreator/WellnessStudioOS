@@ -22,13 +22,15 @@ public partial class ClientsPage : UserControl
         this.data = data;
         this.user = user;
 
-        SearchBox.TextChanged += (_, _) => ApplyFilter();
+        SearchBox.TextChanged += (_, _) => { if (!updating) ApplyFilter(); };
         FilterList.SelectionChanged += OnFilterSelect;
         ClientList.SelectionChanged += OnClientSelect;
         NewButton.Click += OnNewClient;
+        ClearFilterButton.Click += (_, _) => ClearFilter();
 
         Card.Setup(data, Session.CanSell(user.Role));
         Card.EditRequested += OnEditClient;
+        Card.DeleteRequested += OnDeleteClient;
         Card.SellRequested += OnSell;
         Card.Changed += OnCardChanged;
 
@@ -100,8 +102,35 @@ public partial class ClientsPage : UserControl
         ClientList.SelectedItem = rows.FirstOrDefault(r => r.Client.Id == selectClientId);
         updating = false;
 
-        NoResultsText.IsVisible = rows.Count == 0;
+        // Hiç danışan yoksa farklı, arama / filtre sonucu boşsa farklı mesaj.
+        NoClientsText.IsVisible = allRows.Count == 0;
+        NoResultsText.IsVisible = rows.Count == 0 && allRows.Count > 0;
+
+        // Arama veya filtre açıkken kaç kaydın göründüğü ve "Filtreyi temizle" butonu.
+        bool filtered = filterKey != "all" || !string.IsNullOrWhiteSpace(SearchBox.Text);
+        FilterInfo.IsVisible = filtered;
+        FilterInfoText.Text = $"{allRows.Count} danışandan {rows.Count} tanesi gösteriliyor";
         ShowSelected();
+    }
+
+    /// <summary>Aramayı ve filtreyi temizler: bütün danışanlar tekrar listelenir, seçim korunur.</summary>
+    private void ClearFilter()
+    {
+        var selected = (ClientList.SelectedItem as ClientRow)?.Client.Id;
+        filterKey = "all";
+        updating = true;
+        SearchBox.Text = "";
+        updating = false;
+        RefreshList(selected);
+    }
+
+    /// <summary>İşlem sonucunu listenin üstünde gösterir: başarı yeşil, hata kırmızı.</summary>
+    private void ShowResult(string message, bool success)
+    {
+        ResultText.Text = message;
+        ResultMessage.Classes.Set("success", success);
+        ResultMessage.Classes.Set("alarm", !success);
+        ResultMessage.IsVisible = true;
     }
 
     private void OnFilterSelect(object? sender, SelectionChangedEventArgs e)
@@ -145,6 +174,7 @@ public partial class ClientsPage : UserControl
 
     private void OpenDialog(Control dialog)
     {
+        ResultMessage.IsVisible = false;   // eski işlem mesajı yeni işlemle karışmasın
         DialogHost.Content = dialog;
         DialogLayer.IsVisible = true;
     }
@@ -165,8 +195,11 @@ public partial class ClientsPage : UserControl
             {
                 // Yeni danışan listede görünsün diye filtre ve arama temizlenir.
                 filterKey = "all";
+                updating = true;
                 SearchBox.Text = "";
+                updating = false;
                 RefreshList(dialog.SavedClient.Id);
+                ShowResult($"{dialog.SavedClient.FullName} eklendi.", true);
             }
         };
         OpenDialog(dialog);
@@ -182,7 +215,38 @@ public partial class ClientsPage : UserControl
             {
                 Card.Show(client);
                 RefreshList(client.Id);
+                ShowResult($"{client.FullName} güncellendi.", true);
             }
+        };
+        OpenDialog(dialog);
+    }
+
+    /// <summary>
+    /// Silme: önce kural (açık randevu var mı?), sonra onay penceresi, sonra Id ile silme ve dosyaya kayıt.
+    /// Silinecek danışan, kartta o an gösterilen nesneden alınır; listedeki sıraya (index) bakılmaz.
+    /// </summary>
+    private void OnDeleteClient(Client client)
+    {
+        string? error = ClientRules.CanDelete(data, client, DateTime.Now);
+        if (error is not null)
+        {
+            ShowResult(error, false);
+            return;
+        }
+
+        var dialog = new ConfirmDialog(
+            "Danışanı sil",
+            $"{client.FullName} ({Format.Phone(client.Phone)}) ve kartındaki bütün bilgiler (paketler, ödemeler, seans geçmişi) silinecek. Bu işlem geri alınamaz.",
+            "Sil");
+        dialog.Closed += confirmed =>
+        {
+            CloseDialog();
+            if (!confirmed)
+                return;
+            ClientRules.Delete(data, client.Id);
+            StudioStore.Save(data);
+            RefreshList(null);
+            ShowResult($"{client.FullName} silindi.", true);
         };
         OpenDialog(dialog);
     }

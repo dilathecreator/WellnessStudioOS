@@ -52,13 +52,44 @@ public class StudioStoreTests : IDisposable
     }
 
     [Fact]
-    public void Corrupt_file_is_kept_aside_and_demo_data_is_created()
+    public void Missing_file_starts_with_empty_client_list()
+    {
+        // Dosya yok → boş danışan listesi; personel hesapları, cihazlar ve şablonlar hazır gelir.
+        var data = StudioStore.LoadOrCreate();
+
+        Assert.Empty(data.Clients);
+        Assert.Empty(data.Appointments);
+        Assert.Equal(4, data.Users.Count);
+        Assert.Equal(6, data.Devices.Count);
+        Assert.True(File.Exists(file));   // başlangıç verisi hemen dosyaya yazıldı
+    }
+
+    [Fact]
+    public void Deleted_client_stays_deleted_after_reopen()
+    {
+        var data = StudioStore.LoadOrCreate();
+        var ayse = new Client { Id = data.NextId(), FirstName = "Ayşe", LastName = "Yılmaz", Phone = "05321111111" };
+        var ayse2 = new Client { Id = data.NextId(), FirstName = "Ayşe", LastName = "Yıldız", Phone = "05322222222" };
+        data.Clients.Add(ayse);
+        data.Clients.Add(ayse2);
+        StudioStore.Save(data);
+
+        ClientRules.Delete(data, ayse.Id);
+        StudioStore.Save(data);
+
+        var reopened = StudioStore.Load()!;   // uygulama yeniden açılmış gibi
+        Assert.Single(reopened.Clients);
+        Assert.Equal("Ayşe Yıldız", reopened.Clients[0].FullName);
+    }
+
+    [Fact]
+    public void Corrupt_file_is_kept_aside_and_starter_data_is_created()
     {
         File.WriteAllText(file, "{ bu json değil");
 
         var data = StudioStore.LoadOrCreate();
 
-        Assert.Equal(25, data.Clients.Count);
+        Assert.Empty(data.Clients);
         Assert.True(File.Exists(file + ".bozuk"));
         Assert.NotNull(StudioStore.Load());   // yeni dosya okunabiliyor
     }

@@ -796,6 +796,30 @@
     <Setter Property="FontSize" Value="13" />
   </Style>
 
+  <!-- ================= SİLME VE ONAY ================= -->
+  <!-- Tehlikeli işlem butonu (Sil, Demo veriyi yükle): kırmızı, beyaz metin -->
+  <Style Selector="Button.danger">
+    <Setter Property="Background" Value="{DynamicResource AlarmBrush}" />
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="Button.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AlarmBrush}" />
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="Opacity" Value="0.88" />
+  </Style>
+  <!-- Kartta "Sil" metin butonu: kırmızı yazı -->
+  <Style Selector="Button.ghost.dangerText">
+    <Setter Property="Foreground" Value="{DynamicResource AlarmBrush}" />
+  </Style>
+  <!-- Onay penceresindeki uyarı ikonu -->
+  <Style Selector="Border.confirmIcon">
+    <Setter Property="Background" Value="{DynamicResource AlarmSoftBrush}" />
+  </Style>
+  <Style Selector="Border.confirmIcon mi|MaterialIcon">
+    <Setter Property="Foreground" Value="{DynamicResource AlarmBrush}" />
+  </Style>
+
   <!-- ================= ANİMASYONLAR ================= -->
   <!-- Nabız: canlı göstergeler ve logo halesi için yavaş, yumuşak opaklık dalgası. -->
   <Style Selector=":is(Control).pulse">

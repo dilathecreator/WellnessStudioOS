@@ -10,6 +10,7 @@ public partial class ClientCard : UserControl
 
     // Sayfaya verilen haberler: düzenle / sat butonuna basıldı, ya da danışanın bilgisi değişti.
     public event Action<Client>? EditRequested;
+    public event Action<Client>? DeleteRequested;
     public event Action<Client, bool>? SellRequested;   // bool: true = üyelik, false = paket
     public event Action? Changed;
 
@@ -21,6 +22,7 @@ public partial class ClientCard : UserControl
         InitializeComponent();
 
         EditButton.Click += (_, _) => { if (Client is not null) EditRequested?.Invoke(Client); };
+        DeleteButton.Click += (_, _) => { if (Client is not null) DeleteRequested?.Invoke(Client); };
         SellPackageButton.Click += (_, _) => { if (Client is not null) SellRequested?.Invoke(Client, false); };
         SellMembershipButton.Click += (_, _) => { if (Client is not null) SellRequested?.Invoke(Client, true); };
         AddWarningButton.Click += OnAddWarning;

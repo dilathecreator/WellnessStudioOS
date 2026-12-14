@@ -20,7 +20,7 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            // Açılışta veriyi dosyadan oku (dosya yoksa demo veriyle oluşturulur).
+            // Açılışta veriyi dosyadan oku (dosya yoksa boş danışan listesiyle oluşturulur).
             StudioData data = StudioStore.LoadOrCreate();
             ApplyTheme(data.Settings.IsDarkTheme);
             desktop.MainWindow = new MainWindow(data);
