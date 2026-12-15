@@ -83,6 +83,19 @@ public class StudioStoreTests : IDisposable
     }
 
     [Fact]
+    public void Turkish_letters_are_written_readable()
+    {
+        // Dosyada "Ayşe Yılmaz" aranınca bulunabilmeli (\u015F gibi kodlar yerine harfin kendisi).
+        var data = StudioStore.LoadOrCreate();
+        data.Clients.Add(new Client { Id = data.NextId(), FirstName = "Ayşe", LastName = "Yılmaz", Phone = "05321111111" });
+        StudioStore.Save(data);
+
+        string json = File.ReadAllText(file);
+        Assert.Contains("\"FirstName\": \"Ayşe\"", json);
+        Assert.Contains("Yılmaz", json);
+    }
+
+    [Fact]
     public void Corrupt_file_is_kept_aside_and_starter_data_is_created()
     {
         File.WriteAllText(file, "{ bu json değil");

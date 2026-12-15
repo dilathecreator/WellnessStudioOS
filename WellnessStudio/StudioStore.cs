@@ -1,4 +1,6 @@
+using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Unicode;
 
 namespace WellnessStudio;
 
@@ -23,7 +25,9 @@ public static class StudioStore
 
     private static readonly JsonSerializerOptions Options = new()
     {
-        WriteIndented = true
+        WriteIndented = true,
+        // Türkçe harfler dosyaya olduğu gibi yazılsın ("Ayşe"); yoksa "Ay\u015Fe" olur ve dosyada aranamaz.
+        Encoder = JavaScriptEncoder.Create(UnicodeRanges.All)
     };
 
     public static void Save(StudioData data)
